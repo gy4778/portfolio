@@ -27,12 +27,15 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="hero-intro">
-          <p><strong>웹디자이너 · 온라인 MD</strong></p>
-          <p lang="en">I design online stores and promotional content for brands. As an online merchandiser, I’ve also managed product listings, inventory, and shipping policies across sales channels.</p>
-        </div>
-        <p class="eyebrow" lang="en">Web Design · Commerce · AI Content</p>
+        <p class="hero-intro">웹디자이너 · 온라인 MD</p>
         <h1 id="hero-title" lang="en">Design for <em>Commerce.</em></h1>
+        <svg class="hero-thread" aria-hidden="true" viewBox="0 0 520 730" preserveAspectRatio="none" fill="none">
+          <path d="M 105 0 C 95 70, 72 130, 128 158 C 175 182, 202 128, 152 108 C 102 88, 70 175, 165 240 C 265 308, 475 290, 488 380 C 498 455, 345 480, 240 505 C 145 528, 115 595, 190 618 C 265 642, 315 545, 225 538 C 145 532, 118 635, 112 730" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="hero-notes">
+          <p class="hero-fields eyebrow" lang="en">Web Design · Commerce · AI Content</p>
+          <p class="hero-summary" lang="en">I design online stores and promotional content for brands. As an online merchandiser, I’ve also managed product listings, inventory, and shipping policies across sales channels.</p>
+        </div>
         <a class="down" href="#commerce" aria-label="쇼핑몰 운영으로 이동">↓</a>
       </div>
     </section>
@@ -40,19 +43,21 @@
     <section class="wrap section" id="commerce" aria-labelledby="commerce-title">
       <h2 id="commerce-title"><span lang="en">Commerce <em>Operations.</em></span><small>쇼핑몰 운영</small></h2>
       <div class="commerce-grid">
-        <article class="panel">
-          <h3>JAVA 온라인 판매 채널 구축·운영</h3>
-          <p>㈜티에스자바 · 자사몰 및 오픈마켓</p>
-          <p class="metric"><strong>6개 채널</strong> 통합 운영</p>
-          <p>고도몰 자사몰 · 네이버 스마트스토어 · 쿠팡 · G마켓 · 옥션 · 11번가</p>
+        <article class="operations">
+          <div class="operations-summary">
+            <p class="eyebrow">㈜티에스자바 · 자사몰 및 오픈마켓</p>
+            <h3>JAVA 온라인 판매 채널 구축·운영</h3>
+            <p class="metric"><strong>6</strong>개 채널 통합 운영</p>
+            <p>고도몰 자사몰 · 네이버 스마트스토어 · 쿠팡 · G마켓 · 옥션 · 11번가</p>
+          </div>
           <ul>
-            <li><strong>자사몰 결제 환경 복구</strong> — 결제 기능과 SSL 보안 연결 복구</li>
-            <li><strong>상품·재고 통합 관리</strong> — 플레이오토를 통한 자사몰·오픈마켓 6개 채널 상품 정보 및 재고 관리</li>
-            <li><strong>자사몰·입점몰 배송비 정책 정비</strong> — 도서산간 추가배송비, 반품배송비, 결제수단별 배송비 기준 정리</li>
-            <li><strong>채널별 이익률 산출 체계 구축</strong> — 상품 원가와 플랫폼 수수료를 반영한 이익률 산출표 제작</li>
+            <li><strong>자사몰 결제 환경 복구</strong><span>결제 기능과 SSL 보안 연결 복구</span></li>
+            <li><strong>상품·재고 통합 관리</strong><span>플레이오토를 통한 자사몰·오픈마켓 6개 채널 상품 정보 및 재고 관리</span></li>
+            <li><strong>자사몰·입점몰 배송비 정책 정비</strong><span>도서산간 추가배송비, 반품배송비, 결제수단별 배송비 기준 정리</span></li>
+            <li><strong>채널별 이익률 산출 체계 구축</strong><span>상품 원가와 플랫폼 수수료를 반영한 이익률 산출표 제작</span></li>
           </ul>
         </article>
-        <aside class="panel profile" aria-labelledby="profile-title">
+        <aside class="profile" aria-labelledby="profile-title">
           <h3 id="profile-title">구세연</h3>
           <p>웹디자이너 · 온라인 MD</p>
           <p class="bio">
@@ -66,10 +71,12 @@
 
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <h2 id="work-title"><span lang="en">DESIGN <em>WORK</em></span><small>디자인 작업</small></h2>
-      <article class="work-row">
-        <div>
+      <article class="work-row" aria-labelledby="htr-title">
+        <div class="work-heading">
           <p class="eyebrow">㈜한타로골프 · 2024–2025</p>
-          <h3>HTR GOLF</h3>
+          <h3 id="htr-title">HTR GOLF</h3>
+        </div>
+        <div class="work-role">
           <p><strong>웹 디자인·운영</strong></p>
           <ul class="work-scope" role="list">
             <li>PC·모바일 자사몰 화면 디자인 및 운영</li>
@@ -80,20 +87,28 @@
           </ul>
         </div>
         <div class="work-visuals">
-          <div class="screens">
-            <figure><img src="assets/portfolio/htr-golf-desktop.webp" width="810" height="1040" alt="당일배송 안내와 인기 상품을 배치한 HTR GOLF PC 메인" loading="lazy"></figure>
-            <figure><img src="assets/portfolio/htr-golf-mobile.webp" width="375" height="1040" alt="당일배송 안내와 혜택 메뉴를 배치한 HTR GOLF 모바일 메인" loading="lazy"></figure>
+          <div class="work-group" role="group" aria-labelledby="htr-store">
+            <h4 id="htr-store">PC·모바일 자사몰</h4>
+            <div class="screens">
+              <figure><img src="assets/portfolio/htr-golf-desktop.webp" width="810" height="1040" alt="당일배송 안내와 인기 상품을 배치한 HTR GOLF PC 메인" loading="lazy"></figure>
+              <figure><img src="assets/portfolio/htr-golf-mobile.webp" width="375" height="1040" alt="당일배송 안내와 혜택 메뉴를 배치한 HTR GOLF 모바일 메인" loading="lazy"></figure>
+            </div>
           </div>
-          <div class="screens" role="group" aria-label="구매 혜택 프로모션">
-            <figure><img src="assets/portfolio/htr-golf-beres.webp" width="810" height="487" alt="베레스 아이주 아이언 구매 시 드라이버 증정 안내" loading="lazy"></figure>
-            <figure><img src="assets/portfolio/htr-golf-beres-09.webp" width="375" height="324" alt="베레스 09 아이언 세트 구매 시 동일 등급 드라이버 증정 안내" loading="lazy"></figure>
+          <div class="work-group" role="group" aria-labelledby="htr-promotions">
+            <h4 id="htr-promotions">구매 혜택 프로모션</h4>
+            <div class="screens">
+              <figure><img src="assets/portfolio/htr-golf-beres.webp" width="810" height="487" alt="베레스 아이주 아이언 구매 시 드라이버 증정 안내" loading="lazy"></figure>
+              <figure><img src="assets/portfolio/htr-golf-beres-09.webp" width="375" height="324" alt="베레스 09 아이언 세트 구매 시 동일 등급 드라이버 증정 안내" loading="lazy"></figure>
+            </div>
           </div>
         </div>
       </article>
-      <article class="work-row">
-        <div>
+      <article class="work-row" aria-labelledby="jelispoon-title">
+        <div class="work-heading">
           <p class="eyebrow">㈜뉴키즈온 · 2017–2023</p>
-          <h3>JELISPOON</h3>
+          <h3 id="jelispoon-title">JELISPOON</h3>
+        </div>
+        <div class="work-role">
           <p><strong>웹 디자인·HTML</strong></p>
           <ul class="work-scope" role="list">
             <li>시즌 비주얼 디자인 및 온라인 브로슈어 제작</li>
@@ -127,10 +142,12 @@
           </div>
         </div>
       </article>
-      <article class="work-row">
-        <div>
+      <article class="work-row" aria-labelledby="tongro-title">
+        <div class="work-heading">
           <p class="eyebrow">2014–2016</p>
-          <h3>통로이미지</h3>
+          <h3 id="tongro-title">통로이미지</h3>
+        </div>
+        <div class="work-role">
           <p><strong>웹 디자인·HTML/CSS·운영</strong></p>
           <ul class="work-scope" role="list">
             <li>이미지 콘텐츠 쇼핑몰 운영</li>
@@ -140,8 +157,8 @@
           </ul>
         </div>
         <div class="work-visuals">
-          <div class="work-group">
-            <h4>스톡 콘텐츠 용 웹 템플릿</h4>
+          <div class="work-group" role="group" aria-labelledby="tongro-templates">
+            <h4 id="tongro-templates">스톡 콘텐츠 용 웹 템플릿</h4>
             <div class="gallery">
               <figure><img src="assets/portfolio/imagetoday-template.webp" width="375" height="892" alt="여름 패션과 뷰티 제품을 소개하는 웹 템플릿" loading="lazy"></figure>
               <figure><img src="assets/portfolio/imagetoday-travel.webp" width="375" height="777" alt="여름 여행지와 여행용품을 소개하는 웹 템플릿" loading="lazy"></figure>
@@ -150,8 +167,8 @@
               <figure><img src="assets/portfolio/imagetoday-diet.webp" width="375" height="746" alt="운동 영상과 저칼로리 레시피를 배치한 웹 템플릿" loading="lazy"></figure>
             </div>
           </div>
-          <div class="work-group">
-            <h4>웹 화면 디자인 및 HTML/CSS 구현</h4>
+          <div class="work-group" role="group" aria-labelledby="tongro-web">
+            <h4 id="tongro-web">웹 화면 디자인 및 HTML/CSS 구현</h4>
             <div class="gallery gallery--paired">
               <figure><img src="assets/portfolio/imagekorea-website.webp" width="375" height="674" alt="상단 메뉴와 메인 배너부터 에디토리얼, 이미지 컬렉션, 푸터까지 이어지는 IMAGEKOREA 메인 화면" loading="lazy"></figure>
               <figure><img src="assets/portfolio/imagetoday-catalog.webp" width="375" height="488" alt="상단 메뉴, 카테고리 배너와 이미지 목록, 푸터가 있는 IMAGETODAY 화면" loading="lazy"></figure>
@@ -162,29 +179,44 @@
     </section>
 
     <section class="wrap section" id="ai" aria-labelledby="ai-title">
-      <h2 id="ai-title"><span lang="en">AI <em>Projects.</em></span><small>AI 활용</small></h2>
-      <p>개인 작업</p>
+      <h2 id="ai-title"><span lang="en">AI <em>Projects.</em></span><small>AI 활용 · 개인 작업</small></h2>
       <div class="ai-grid">
         <!-- AI CARDS START -->
-        <article class="panel" id="ai-smartphone-comparison">
-          <p class="eyebrow">이미지</p>
-          <h3>스마트폰 비교 썸네일</h3>
-          <p>두 기종이 한눈에 대비되도록 구성한 스마트폰 비교 콘텐츠용 썸네일.</p>
-          <img src="assets/ai/smartphone-comparison.webp" width="1672" height="940" alt="두 스마트폰이 가운데 VS 문구를 사이에 두고 마주 보는 비교 썸네일" loading="lazy">
+        <article class="ai-card" id="ai-smartphone-comparison" aria-labelledby="ai-smartphone-comparison-title">
+          <div class="ai-card-media">
+            <img src="assets/ai/smartphone-comparison.webp" width="1672" height="940" alt="두 스마트폰이 가운데 VS 문구를 사이에 두고 마주 보는 비교 썸네일" loading="lazy">
+          </div>
+          <div class="ai-card-copy">
+            <p class="ai-card-type">이미지</p>
+            <h3 id="ai-smartphone-comparison-title">스마트폰 비교 썸네일</h3>
+            <p>두 기종이 한눈에 대비되도록 구성한 스마트폰 비교 콘텐츠용 썸네일.</p>
+          </div>
         </article>
-        <article class="panel" id="ai-planet-you">
-          <p class="eyebrow">웹 앱</p>
-          <h3>당신이라는 행성 · PLANET YOU</h3>
-          <p>열두 번의 선택을 바탕으로 나만의 행성과 ‘행성 여권’을 완성하는 스토리형 웹 앱.</p>
-          <img src="assets/ai/planet-you.webp" width="1120" height="790" alt="행성 일러스트와 탐험 시작 버튼이 보이는 PLANET YOU 첫 화면" loading="lazy">
-          <a class="demo-link" href="ai생성물/앱만들기/planet-you/index.html" aria-label="당신이라는 행성 · PLANET YOU 체험하기">체험하기 <span aria-hidden="true">→</span></a>
+        <article class="ai-card" id="ai-planet-you" aria-labelledby="ai-planet-you-title">
+          <div class="ai-card-media">
+            <img src="assets/ai/planet-you.webp" width="1120" height="790" alt="행성 일러스트와 탐험 시작 버튼이 보이는 PLANET YOU 첫 화면" loading="lazy">
+          </div>
+          <div class="ai-card-copy">
+            <p class="ai-card-type">웹 앱</p>
+            <h3 id="ai-planet-you-title">당신이라는 행성 · PLANET YOU</h3>
+            <p>열두 번의 선택을 바탕으로 나만의 행성과 ‘행성 여권’을 완성하는 스토리형 웹 앱.</p>
+          </div>
+          <footer class="ai-card-actions">
+            <a class="demo-link" href="ai생성물/앱만들기/planet-you/index.html" aria-label="당신이라는 행성 · PLANET YOU 체험하기">체험하기 <span aria-hidden="true">→</span></a>
+          </footer>
         </article>
-        <article class="panel" id="ai-nyangle">
-          <p class="eyebrow">웹 앱</p>
-          <h3>냥글냥글</h3>
-          <p>같은 고양이를 합쳐 새 캐릭터를 발견하고 도감을 채우는 웹 미니게임.</p>
-          <img src="assets/ai/nyangle.webp" width="1120" height="790" alt="고양이를 합치는 게임판과 점수, 고양이 도감이 보이는 냥글냥글 플레이 화면" loading="lazy">
-          <a class="demo-link" href="ai생성물/앱만들기/nyangle.html" aria-label="냥글냥글 체험하기">체험하기 <span aria-hidden="true">→</span></a>
+        <article class="ai-card" id="ai-nyangle" aria-labelledby="ai-nyangle-title">
+          <div class="ai-card-media">
+            <img src="assets/ai/nyangle.webp" width="1120" height="790" alt="고양이를 합치는 게임판과 점수, 고양이 도감이 보이는 냥글냥글 플레이 화면" loading="lazy">
+          </div>
+          <div class="ai-card-copy">
+            <p class="ai-card-type">웹 앱</p>
+            <h3 id="ai-nyangle-title">냥글냥글</h3>
+            <p>같은 고양이를 합쳐 새 캐릭터를 발견하고 도감을 채우는 웹 미니게임.</p>
+          </div>
+          <footer class="ai-card-actions">
+            <a class="demo-link" href="ai생성물/앱만들기/nyangle.html" aria-label="냥글냥글 체험하기">체험하기 <span aria-hidden="true">→</span></a>
+          </footer>
         </article>
         <!-- AI CARDS END -->
       </div>
