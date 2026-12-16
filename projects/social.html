@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNS 콘텐츠 제작·발행 자동화 · 프로세스 시연</title>
+<style>
+/* Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE. */
+@font-face{font-family:P;src:url(../assets/type/Pre.woff2) format("woff2");font-weight:45 920}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#edeef4;color:#19192c;font-family:P,"Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+:root{--blue:#5944db;--light:#eae6ff}
+main{width:1974px;position:relative;background:#f8f9fc;padding:74px 84px 66px}
+header{display:flex;align-items:center;justify-content:space-between;line-height:1}
+.tag{font-size:18px;font-weight:760;letter-spacing:.13em;color:var(--blue);display:flex;gap:13px;align-items:center}
+.tag i{width:30px;height:15px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:flex-end;padding:3px}
+.tag i:after{content:"";width:9px;height:9px;border-radius:50%;background:white}
+.tools{font-size:20px;display:flex;align-items:center;gap:14px;font-weight:620;letter-spacing:-.018em}
+.tools span{font-size:15px;color:#9597ab}
+h1{font-size:68px;line-height:1.2;letter-spacing:-.06em;margin:26px 0 15px;font-weight:790}
+.lead{font-size:28px;line-height:1.4;color:#52556b;letter-spacing:-.035em}
+.lead strong{color:var(--blue);font-weight:730}
+.flow{display:grid;grid-template-columns:repeat(4,310px);justify-content:space-between;margin-top:43px}
+section{position:relative}
+section+section:before{content:"";position:absolute;left:-61px;top:161px;width:54px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='20'%3E%3Cpath d='M1 10H51M43 2l9 8-9 8' fill='none' stroke='%23848aa1' stroke-width='2.5'/%3E%3C/svg%3E")}
+.stage{height:346px;display:grid;place-items:center;position:relative}
+.copy{border-top:1.5px solid #cccfdc;padding-top:24px;margin-top:18px}
+h2{font-size:29px;display:flex;align-items:center;gap:14px;font-weight:745;letter-spacing:-.044em;line-height:1.25}
+h2 b{font-size:21px;font-weight:750;color:var(--blue);letter-spacing:-.035em}
+.copy p{margin-top:13px;font-size:21px;font-weight:460;color:#56596b;line-height:1.5;letter-spacing:-.033em}
+.sheet,.review,.insta,.card{background:white;border:1.5px solid #dcdeea;box-shadow:0 14px 28px #20244a0d,0 3px 6px #20244a08;border-radius:15px}
+.card{width:194px;height:242.5px;position:absolute;border:6px solid white;box-sizing:content-box;border-radius:10px;overflow:hidden}
+.back{transform:translate(27px,-6px) rotate(10deg);background:#eaff96}
+.front{transform:translate(-19px,5px) rotate(-6deg)}
+.poster{width:100%;height:100%;display:block}
+.sheet{width:306px;overflow:hidden;position:relative}
+.sheet .top,.review .top{height:57px;padding:0 16px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:710}
+.row{display:grid;grid-template-columns:32px 1fr 83px;align-items:stretch;border-top:1px solid #dfe2e9;font-size:16px;line-height:1;min-height:44px;width:100%;text-align:left}
+.row span,.row em{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:560;font-size:15px;background:#f5f6f9;color:#71758a}
+.row span+span,.row em,.row strong{border-left:1px solid #e0e2ec}
+.row em{background:white;color:#71758a}
+.row strong{display:flex;align-items:center;padding-left:11px;font-weight:570}
+.row.label{min-height:30px}
+.row.title{min-height:37px}
+.row.title strong,.row.title em{font-weight:680;color:#24283f}
+.row.selected{position:relative;outline:2px solid #259364;outline-offset:-2px}
+.row.selected:after{position:absolute;right:0;bottom:0;width:7px;height:7px;content:"";background:#259364}
+.row.selected :is(span,strong,em){background:#e7f7ef;color:#137049;font-weight:680}
+.review{width:264px;padding:23px;position:relative}
+.review .top{padding:0;height:auto;justify-content:space-between;color:#71758b;font-size:16px;letter-spacing:-.02em}
+.review h3{font-size:25px;letter-spacing:-.045em;margin-top:19px}
+.lines{display:grid;gap:8px;margin:13px 0 28px}
+.lines i{height:7px;background:#e9ebf2;border-radius:5px}
+.lines i:last-child{width:70%}
+button{border:none;font:inherit;letter-spacing:inherit;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #f18929;outline-offset:-3px}
+#approve{width:100%;height:51px;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--blue);color:white;font-size:20px;font-weight:690;border-radius:9px}
+.pointer{position:absolute;right:17px;bottom:-6px;filter:drop-shadow(2px 4px 3px #16163828);pointer-events:none}
+.insta{width:218px;padding:0 0 11px;position:relative}
+.insta .top{display:flex;align-items:center;padding:10px 13px;gap:8px;font-size:14px;line-height:1;font-weight:730;letter-spacing:0}
+.insta .top b{margin-left:auto;letter-spacing:.1em}
+.avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(35deg,#ffbb43,#ea3169,#8251ea);padding:2px}
+.avatar:after{display:block;content:"";width:100%;height:100%;border-radius:50%;background:#3b6547;border:2px solid white;box-sizing:border-box}
+.post{width:100%;height:236px;background:#f0f1f6;display:grid;place-items:center}
+.post .poster{width:188.8px}
+.icons{display:block;margin:11px 14px 0}
+.clock{position:absolute;top:-7px;right:-32px;filter:drop-shadow(0 5px 8px #1f1d5333)}
+.demo{background:#eeebff;margin-top:45px;border-radius:13px;display:flex;padding:20px 24px;align-items:center;gap:20px;font-size:20px}
+.demo b{color:var(--blue)}
+.demo button{background:#241f42;color:white;padding:13px 18px;border-radius:7px;font-weight:620}
+.demo button:last-child{background:white;color:#29263f}
+#notice{flex:1}
+#approve:hover,.demo button:hover{filter:brightness(.92)}
+#approve:disabled{background:#e1ecff;color:#314daa;cursor:default}
+#approve:disabled+.pointer{display:none}
+#postMessage{font-size:18px;color:#615c7b;text-align:center;padding:18px;line-height:1.55}
+#postMessage[hidden],.poster[hidden]{display:none}
+.shell{margin:auto;overflow:hidden}
+@media(max-width:740px){
+ .shell{width:100%!important;height:auto!important}main{width:100%;padding:30px 6vw;transform:none!important}
+ .tools{display:none}.tag{font-size:13px}h1{font-size:clamp(26px,7vw,36px);margin:19px 0 10px}
+ .lead{font-size:17px}.flow{display:block;margin-top:30px}
+ section{display:flex;flex-direction:column-reverse;margin:22px auto;max-width:370px}
+ section+section:before{display:none}.copy{padding-top:18px;margin:0}h2{font-size:23px}.copy p{font-size:17px;margin-top:6px}.copy br{display:none}
+ .stage{height:330px;transform:scale(.93)}.sheet{width:min(306px,88vw)}
+ .demo{position:sticky;bottom:8px;flex-wrap:wrap;padding:15px;gap:10px;font-size:15px;box-shadow:0 3px 12px #20244a20}
+ .demo b{display:none}#notice{flex-basis:100%}.demo button{font-size:14px;padding:10px 13px}
+}
+
+main{width:1974px}.flow{grid-template-columns:repeat(5,310px)}
+.search{width:282px}.searchbar,.news{background:white;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;border:1px solid #dbdcea;box-shadow:0 6px 12px #20244a09;font-size:18px;font-weight:650}
+.searchbar{border:2px solid var(--blue);border-radius:28px;color:var(--blue);font-size:20px;margin-bottom:16px}
+.searchbar i{margin-left:auto;font-size:14px;font-style:normal}
+.news{margin:7px 5px;font-size:16px;padding:9px 12px}.news b{height:36px;width:36px;border-radius:7px;background:#ece7ff;color:#6757dc;display:grid;place-items:center;font-size:21px}.news:nth-child(3) b{background:#ffe8b8;color:#ad6b14}.news:nth-child(4) b{background:#d6f2ec;color:#267060;font-size:14px}
+hr{border:none;width:170px;height:4px;background:#e6e8f2;border-radius:3px;margin-top:6px}
+.stack{width:100%;height:100%;display:grid;place-items:center;cursor:zoom-in}.card{border:1px solid #d4d4de;display:block}.back{background:white}
+.row strong{font-size:15px;padding-left:7px}.row em{color:#16774b}
+dialog{margin:auto;max-width:min(94vw,470px);background:white;padding:16px;border-radius:14px;border:none}dialog::backdrop{background:#131322b8}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:71vh;margin:auto}
+dialog div{display:flex;align-items:center;justify-content:space-between;font-size:16px}dialog button{font-weight:740;padding:12px;color:var(--blue)}
+#subject{font-size:23px}.post{background:#fff}.avatar{background:#bfb8fa}.avatar:after{background:#5944db}.demo{font-size:23px}
+@media(max-width:860px){.shell{width:100%!important;height:auto!important}main{width:100%;padding:30px 6vw;transform:none!important}.tools{display:none}.tag{font-size:13px}h1{font-size:clamp(25px,6vw,36px);margin:18px 0 12px}.lead{font-size:17px}.flow{display:block;margin-top:30px}section{display:flex;flex-direction:column-reverse;max-width:370px;margin:22px auto}section+section:before{display:none}.copy{padding-top:18px;margin:0}h2{font-size:23px}.copy p{font-size:17px;margin-top:6px}.copy br{display:none}.stage{height:330px;transform:scale(.93)}.demo{position:sticky;bottom:6px;flex-wrap:wrap;padding:14px;gap:10px;font-size:15px}.demo b{display:none}#notice{flex-basis:100%}.demo button{font-size:14px;padding:10px 13px}}
+</style>
+<div class="shell"><main>
+<header><div class="tag"><i></i>SOCIAL MEDIA AUTOMATION</div><div class="tools"><small style="color:#5944db">적용 사례</small>Google Sheets <span>×</span> Canva <span>×</span> Instagram</div></header>
+<h1>SNS 콘텐츠 제작·발행 자동화</h1>
+<p class="lead">소재 수집부터 원고 작성, 디자인, 발행까지 하나의 과정으로 연결해 <strong>직접 검토해 승인한 콘텐츠만</strong> 정해진 주기에 맞춰 발행했습니다.</p>
+<div class="flow">
+<section><div class="stage"><div class="search">
+<div class="searchbar"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>AI 뉴스<i>자동 검색</i></div>
+<div class="news"><b>✦</b><div>Gemini 스킬<hr></div></div>
+<div class="news"><b>▥</b><div>발표 자료 초안 검토<hr></div></div>
+<div class="news"><b>▶</b><div>GIF 만들기<hr></div></div>
+</div></div><div class="copy"><h2><b>01</b>소재 수집</h2><p>새로운 AI 소식을 자동으로 찾아 <br>카드뉴스 소재를 수집합니다.</p></div></section><section><div class="stage"><div class="sheet">
+<div class="top"><svg width="21" height="26" viewBox="0 0 21 26"><path d="M0 2Q0 0 2 0H14L21 7V24Q21 26 19 26H2Q0 26 0 24Z" fill="#19a465"/><path d="M14 0V7H21" fill="#9be4c3"/><path d="M4 11h13v10H4zM4 16h13M10 11v10" stroke="white" stroke-width="1.5" fill="none"/></svg>Google Sheets</div>
+<div class="row label"><span></span><span>A</span><span>B</span></div>
+<div class="row title"><span>1</span><strong>콘텐츠 주제</strong><em>자동 검사</em></div>
+<div id="rows"></div></div></div>
+<div class="copy"><h2><b>02</b>원고 생성·검사</h2><p>시트 한 행에 5장 분량의 원고를 <br>만들고 자동으로 검사합니다.</p></div></section>
+
+<section><div class="stage"><button class="stack" aria-label="카드뉴스 표지 3종 보기"><span class="card back"></span><span class="card front" id="template"></span></button></div>
+<div class="copy"><h2><b>03</b>디자인 적용</h2><p>검사를 통과한 원고를 미리 만든 <br>Canva 템플릿에 배치합니다.</p></div></section><section><div class="stage"><div class="review">
+<div class="top"><span>발행 전 검토</span><span id="number">EDU001</span></div>
+<h3 id="subject">Gemini 스킬</h3><div class="lines"><i></i><i></i></div>
+<button id="approve"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span>승인</span></button>
+<svg class="pointer" width="51" height="55" viewBox="0 0 51 55"><path d="M6 4L43 27L27 29L36 45L27 50L18 34L7 45Z" fill="#19192c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+<div class="copy"><h2><b>04</b>직접 검토·승인</h2><p>완성된 카드를 직접 검토하고 <br>발행할 건만 승인합니다.</p></div></section>
+<section><div class="stage"><div class="insta"><div class="top"><div class="avatar"></div>AI 뉴토픽<b>···</b></div>
+<div class="post"><div id="postMessage" hidden></div></div>
+<svg class="icons" width="188" height="21" viewBox="0 0 188 21" fill="none" stroke="#181926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18C-9 5 5-2 10 5C15-2 29 5 10 18Z"/><path d="M30 18l1-4a8 8 0 1 1 3 3Z"/><path d="M57 3h19L69 19l-4-9ZM65 10l11-7M172 2h14v17l-7-5-7 5Z"/></svg>
+<svg class="clock" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="32" fill="#5944db" stroke="white" stroke-width="4"/><circle cx="35" cy="35" r="18" fill="none" stroke="white" stroke-width="3"/><path d="M35 24V35L43 40" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+<div class="copy"><h2><b>05</b>정기 발행</h2><p>설정한 주기에 맞춰 승인된 건만 <br>인스타그램에 발행합니다.</p></div></section>
+</div>
+<div class="demo"><b>예시 시연</b><span id="notice" aria-live="polite">행을 선택해 표지를 확인한 뒤 승인해 보세요. 실제 계정에 게시되지 않습니다.</span><button id="tick">다음 발행 시점 보기</button><button id="reset">처음부터</button></div>
+</main></div>
+<dialog><div>표지 디자인 3종<button id="close">닫기 ×</button></div><img alt="카드뉴스 표지"><div><button id="prev">← 이전</button><span id="page"></span><button id="next">다음 →</button></div></dialog><script>
+const $=s=>document.querySelector(s),labels=['Gemini 스킬','발표 자료 초안 검토','GIF 만들기'],pics=['cover0.webp','cover1.webp','cover2.webp']
+function cover(i,n=0){return '<img class="poster" alt="'+labels[i]+' 카드뉴스" src="'+pics[(i+n)%3]+'">'}
+let page=0
+function turn(n){page=(n+3)%3;$('dialog img').src=pics[page];$('#page').innerText=(page+1)+' / 3'}
+$('.stack').onclick=()=>{turn(selected);$('dialog').showModal()}
+$('#prev').onclick=()=>turn(page-1)
+$('#next').onclick=()=>turn(page+1)
+$('#close').onclick=()=>$('dialog').close()
+let selected=0,state=[]
+function show(i){
+ $('.post img')?.remove()
+ $('#postMessage').hidden=i>=0
+ if(i>=0)$('.post').insertAdjacentHTML('beforeend',cover(i))
+ else $('#postMessage').innerText='발행 대기 중'
+}
+function draw(){
+ $('#template').innerHTML=cover(selected);$('.back').innerHTML=cover(selected,1)
+
+ $('#rows').innerHTML=labels.map((name,i)=>'<button class="row '+(i===selected?'selected':'')+'" aria-pressed="'+(i===selected)+'"><span>'+(i+2)+'</span><strong>'+name+'</strong><em>통과</em></button>').join('')
+ document.querySelectorAll('#rows button').forEach((b,i)=>b.onclick=()=>{selected=i;draw();$('#notice').innerText='선택한 콘텐츠는 ‘'+labels[i]+'’입니다. 현재 상태는 '+state[i]+'입니다.'})
+ $('#subject').innerText=labels[selected];$('#number').innerText='EDU00'+(selected+1)
+ $('#approve').disabled=state[selected]!=='검토 중'
+ $('#approve span').innerText=state[selected]==='검토 중'?'승인':state[selected]
+}
+function reset(){selected=0;state=['검토 중','검토 중','검토 중'];draw();show(-1);$('#notice').innerText='행을 선택해 표지를 확인한 뒤 승인해 보세요. 실제 계정에 게시되지 않습니다.'}
+$('#reset').onclick=reset
+$('#approve').onclick=()=>{state[selected]='승인 완료';draw();show(-1);$('#notice').innerText='‘'+labels[selected]+'’ 승인 완료. 다음 발행 시점에 결과를 확인하세요.'}
+$('#tick').onclick=()=>{const i=state.indexOf('승인 완료');if(i<0){$('#notice').innerText='승인된 대기 건이 없어 이번 발행을 건너뛰었습니다.';show(-1);$('#postMessage').innerText='발행할 콘텐츠 없음';return}
+ state[i]='발행 완료';selected=i;draw();show(i);$('#notice').innerText='‘'+labels[i]+'’ 발행 예시입니다. 검토 중인 행은 그대로 남습니다.'}
+reset()
+function fit(){let s=Math.min(innerWidth/1974,1);$('main').style.transform='scale('+s+')';$('main').style.transformOrigin='0 0';$('.shell').style.width=1974*s+'px';$('.shell').style.height=$('main').offsetHeight*s+'px'}
+addEventListener('resize',fit);document.fonts.ready.then(fit);fit()
+</script></html>

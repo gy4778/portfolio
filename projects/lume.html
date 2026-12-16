@@ -1,0 +1,515 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Lume · 브랜드 운영 대시보드</title><style>/*Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.*/ @font-face{font-family:Pre;src:url(../assets/type/Pre.woff2) format("woff2");font-weight:45 920;font-display:swap}*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#172823;--muted:#687973;--line:#e3e9e6;--green:#008463;--nav:#102d27;--paper:#f4f7f5;--w:216px}
+body{font:15px/1.45 Pre,"Malgun Gothic",sans-serif;letter-spacing:-.027em;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);word-break:keep-all}
+button,input,select,.btn{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none}
+button,select,.btn,summary{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db9c34;outline-offset:1px}
+button,nav,.actions,.heading,.btn,.brand,.store,.account,.pair,.row,header,footer,.panelhead,.legend,.khead,.prod,.key,dialog h2,.tabs,.tag,.fields,.headright,.stockrow{display:flex;align-items:center}
+svg{display:block;flex-shrink:0}
+aside{width:var(--w);padding:31px 16px 22px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:white;display:flex;flex-direction:column;overflow:auto;z-index:5}
+.brand{gap:10px;font-size:32px;font-weight:780;line-height:1;letter-spacing:-.055em;padding:0 12px;margin-bottom:34px}
+.store,.account{gap:11px;line-height:1.35;font-size:15px;font-weight:640}
+.store{padding:14px 12px;background:#ffffff0b;border:1px solid #ffffff1d;border-radius:12px}
+.store b,.account span{display:grid;place-items:center;background:#e6f2da;color:#183b31;width:34px;height:34px;font-size:21px;font-weight:770;border-radius:9px}
+.store small,.account small{display:block;color:#afc5bd;font-size:12px;margin-top:3px;font-weight:450}
+.sub{margin:35px 15px 12px;color:#87a69b;font-size:12px;font-weight:550}
+nav{flex-direction:column;gap:6px}
+nav button,#manager{width:100%;padding:13px 15px;color:#d4e3dd;gap:13px;font-size:15px;font-weight:520;border-radius:9px}
+nav button:hover,#manager:hover{background:#ffffff12}
+nav button.on{color:#122f25;background:#a9ebc4;font-weight:710}
+.account{margin-top:auto;border-top:1px solid #ffffff1c;padding:23px 10px 3px}
+#manager{margin-bottom:80px}
+.account span{border-radius:50%;background:#426054;color:#edfff1;font-size:13px}
+main{margin-left:var(--w);padding:32px clamp(23px,2.6vw,46px) 21px;max-width:1880px}
+header,footer,.panelhead,.khead,.row,dialog h2{justify-content:space-between}
+header{gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.heading{gap:14px}
+h1{font-size:30px;line-height:1.2;font-weight:775;letter-spacing:-.054em}
+#tag{background:#e3ece7;color:#48655a;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:620}
+.actions,.pair,.headright{gap:10px}
+.btn{border:1px solid #dbe3de;background:white;border-radius:9px;min-height:41px;padding:0 15px;gap:9px;font-size:14px;font-weight:590;justify-content:center}
+.btn:hover{background:#eef6f1}
+.primary,.primary:hover{background:#11664f;border-color:#11664f;color:white}
+.primary:hover{filter:brightness(1.12)}
+.kpis,.panels,.duo{display:grid;gap:18px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.panel,.kpi{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 3px #183c2d03;min-width:0}
+.panel{padding:23px 24px}
+.kpi{padding:20px 21px;position:relative}
+.khead{font-size:15px;color:#52655e;font-weight:570}
+.khead svg{color:#6c8b80}
+.kpi strong{display:block;font-size:clamp(24px,2.1vw,34px);font-weight:740;letter-spacing:-.045em;margin:10px 0 12px;line-height:1.2}
+.kpi strong small{font-size:.6em;font-weight:620;margin-left:3px}
+.kbottom{display:flex;align-items:center;gap:7px;color:#788881;font-size:12px}
+.change,.pill{display:inline-block;padding:3px 7px;line-height:1.35;font-size:12px;font-weight:650;color:#107658;border-radius:6px;background:#e7f7ee;white-space:nowrap}
+.down,.red{color:#bd4639;background:#ffede8}
+.amber{color:#9a5b0f;background:#fff2d7}
+.gray{background:#edf1f0;color:#667670}
+.spark{position:absolute;right:18px;bottom:16px;width:28%;max-width:98px}
+.panels{grid-template-columns:minmax(0,1.98fr) minmax(316px,1fr);margin-bottom:18px}
+.duo{grid-template-columns:1fr 1fr;margin-bottom:18px}
+h2{font-size:20px;font-weight:730;letter-spacing:-.042em;line-height:1.35}
+.panelhead{gap:10px;min-height:33px;margin-bottom:18px}
+.tabs{padding:3px;gap:2px;border-radius:8px;background:#f1f4f2}
+.tabs button{font-size:13px;color:var(--muted);padding:5px 12px;font-weight:570;border-radius:6px}
+.tabs .on,.tabs button:hover{color:var(--ink);background:white;box-shadow:0 1px 4px #142e2220}
+.legend,.key{font-size:13px;gap:8px;color:#65766e}
+.legend{gap:18px;flex-wrap:wrap}
+.dot,.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.swatch{width:17px;height:3px;background:var(--green);border-radius:1px}
+.dashed{border-top:2px dashed #a0b7b0;background:none}
+.chart{position:relative;height:240px;margin-top:8px;outline-offset:3px}
+.chart>svg{width:100%;height:100%;overflow:visible}
+.chart text{fill:#71827b;font-size:12px;letter-spacing:0}
+.tip{position:absolute;pointer-events:none;min-width:125px;background:#14372f;color:white;font-weight:690;font-size:15px;padding:9px 13px;border-radius:9px;box-shadow:0 4px 13px #11372816}
+.tip small{display:block;color:#bcdacf;font-size:12px;margin-bottom:1px;font-weight:520}
+.donut{display:flex;justify-content:center;align-items:center;position:relative;margin:0 auto 15px}
+.donut svg{width:171px;height:171px}
+.donut>div{position:absolute;text-align:center;color:var(--muted);font-size:13px}
+.donut b{display:block;font-size:23px;color:var(--ink);letter-spacing:-.04em;margin-top:2px}
+.channels{display:grid;gap:10px}
+.channels .row{font-size:14px;gap:9px}
+.channels .key{color:#35463f;font-size:14px;font-weight:540}
+.channels .row b{margin-left:auto;font-weight:600}
+.channels em{width:50px;text-align:right;font-style:normal;color:var(--muted)}
+.more{font-size:13px;font-weight:550;gap:4px;color:#60746a}
+.more:hover{color:var(--green)}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+td,th{padding:12px 10px}
+th{font-size:13px;font-weight:570;color:#65766f;background:#f5f8f6}
+th:first-child{border-radius:7px 0 0 7px}th:last-child{border-radius:0 7px 7px 0}
+th:first-child,td:first-child,.left{text-align:left}
+td{border-bottom:1px solid #edf1ef;font-weight:510}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfa}
+.prod{gap:11px;font-weight:600}
+.rank{width:14px;color:#65776e;font-weight:660;text-align:center;margin-right:3px}
+.prod svg,.stockrow svg{border-radius:8px}
+.stockrow{gap:12px;padding:13px 0;border-top:1px solid #edf1ef}
+.stockrow:first-child{border:0;padding-top:3px}
+.stockrow b{font-size:14px;font-weight:625}
+.stockrow small{display:block;color:#74827d;margin-top:4px;font-size:12px}
+.stockrow .pill{margin-left:auto}
+.stockrow>div{min-width:0;overflow-wrap:anywhere}
+.count{font-size:14px;color:#b24d2c;margin-left:7px;vertical-align:2px}
+footer{margin-top:22px;font-size:12px;color:#72837b}
+.search{padding:7px 10px;font-size:14px;width:155px;border:1px solid #dbe3de;border-radius:8px}
+.search:focus{border-color:#19886c}
+.empty{text-align:center;padding:28px;color:#75837d}
+#menu,#exit,#scrim{display:none}
+dialog{color:var(--ink);border:none;box-shadow:0 12px 68px #152e2640;border-radius:18px;width:min(94vw,490px);margin:auto;padding:26px}
+dialog::backdrop{background:#0c221f60}
+dialog h2{font-size:23px;margin-bottom:16px}
+dialog p,details{font-size:14px;color:#5f7068;margin:12px 0;line-height:1.65}
+dialog h3{margin-top:23px;font-size:17px}
+.close,#exit{font-size:26px;margin-left:auto;line-height:1;padding:3px 6px}
+.wide{margin-top:18px;width:100%}
+.fields label{width:48%;font-size:13px;color:var(--muted)}
+.fields{justify-content:space-between}
+.fields input{width:100%;padding:8px;border:1px solid #cddbd4;border-radius:8px;color:var(--ink);margin-top:5px}
+#quick{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+#quick .btn{padding:6px 10px;min-height:34px}
+#quick .on{border-color:#008463;color:#006848;background:#edfff6}
+#error{color:#bf462d}
+.ledger .row,.result .row{padding:8px 4px;color:#53665f}.ledger b,.result b{color:var(--ink);font-weight:620}
+.ledger .total{padding:11px 6px;border-top:1px solid var(--line);color:var(--ink);font-weight:700}.ledger .total:last-child,.result{background:#e9f7ef;border-radius:10px;border:none;padding:14px}
+.total:last-child b,.result .row:last-child b,.slider b{color:var(--green);font-size:21px;font-weight:745}
+.slider{margin:22px 0 5px;font-weight:630}
+#extra{width:100%;accent-color:var(--green);margin-bottom:18px}
+.note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:14px}
+@media(min-width:1660px){.chart{height:280px}.donut svg{width:201px;height:201px}.panel{padding:27px 29px}.kpi{padding:24px}}
+@media(max-width:1280px){:root{--w:189px}.panel,.kpi{padding:17px}.kpis,.panels,.duo{gap:13px}.kbottom>span{display:none}.stockrow{gap:8px}.prod{gap:7px}td,th{padding:11px 8px}.brand{font-size:28px}.store{padding:12px 7px}.store small{font-size:11px}}
+@media(max-width:1120px){:root{--w:0px}aside{width:215px;transform:translateX(-100%)}body.open aside{transform:none}#menu,#exit{display:flex}body.open #scrim{display:block;position:fixed;inset:0;background:#15262375;z-index:4}main{padding:23px}}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.panels,.duo{grid-template-columns:1fr}.channels{max-width:530px;margin:auto}.spark{width:31%}.kbottom>span{display:block}.kpi strong{font-size:27px}h1{font-size:25px}}
+@media(max-width:620px){main{padding:19px 13px}.heading{gap:10px}.actions{width:100%;gap:7px}.btn{font-size:13px;min-height:38px;padding:0 10px;gap:6px}#calendar{flex:1}#download{font-size:0;gap:0;padding:0 13px}.kpis,.panels,.duo{gap:10px;margin-bottom:12px}header{margin-bottom:14px}.panel{padding:15px}.kpi{padding:13px}.khead{font-size:13px}.khead svg{width:16px}.kpi strong{font-size:clamp(17px,5.3vw,25px)}.kbottom>span{display:none}.spark{width:31%;bottom:13px;right:12px}.kpi strong small{font-size:.62em}h2{font-size:17px}.tabs button{font-size:12px;padding:5px 9px}.panelhead{margin-bottom:12px;flex-wrap:wrap}.legend{gap:12px}.chart{height:208px}.chart text{font-size:11px}.rank{display:none}td,th{font-size:13px}.prod{font-size:13px}.prod svg{width:32px}.simple td:nth-child(2),.simple th:nth-child(2),.simple td:last-child,.simple th:last-child{display:none}footer span:last-child{display:none}dialog{padding:18px}.fields input{padding:5px;font-size:12px}.tip{font-size:13px;min-width:112px}.actions{justify-content:space-between}.headright{flex-wrap:wrap}.search{max-width:135px}.pair{flex-wrap:wrap}}
+
+</style></head>
+<body>
+<aside id="side">
+<div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" fill="#9bebb7"><path d="M2 4h11v23h24v10H2Z"/><path d="M17 23Q16 3 37 3Q38 23 17 23Z"/></svg>Lume<button id="exit" aria-label="메뉴 닫기">×</button></div>
+<div class="store"><b>L</b><div>루메 라이프<small>라이프스타일 스토어</small></div></div>
+<div class="sub">워크스페이스</div><nav></nav>
+<div class="sub">설정</div><button id="manager"></button>
+<div class="account"><span>LM</span><div>브랜드 운영팀<small>관리자</small></div></div>
+</aside><div id="scrim"></div>
+<main>
+<header><div class="heading"><button id="menu" aria-label="메뉴 열기"></button><h1></h1><small id="tag">가상 데이터</small></div>
+<div class="actions"><button class="btn" id="calendar"></button><button class="btn primary" id="download"></button></div></header>
+<div id="body"></div>
+<footer><span id="status"></span><span> Lume &nbsp; / &nbsp; Portfolio demo</span></footer>
+</main>
+<dialog id="dates"><form id="dateform"><h2>조회 기간<button type="button" class="close" aria-label="닫기">×</button></h2>
+<div id="quick"></div><div class="fields"><label>시작일<input type="date" id="start" required></label><label>종료일<input type="date" id="end" required></label></div>
+<p id="spanmsg"></p><button class="btn primary wide">적용하기</button></form></dialog>
+<dialog id="source"><h2>데이터 관리<button type="button" class="close" aria-label="닫기">×</button></h2>
+<p>기본 화면은 가상 브랜드의 모의 데이터입니다. 파일은 브라우저 안에서만 읽으며 새로고침하면 기본 화면으로 돌아옵니다.</p>
+<h3>CSV 불러오기</h3><p>예시와 동일한 열 순서로 저장한 UTF-8 CSV를 선택하세요. Google Sheets에서도 CSV로 내려받을 수 있습니다. 공개 가능한 샘플만 사용하세요.</p>
+<div class="pair"><button class="btn" id="sample">가상 데이터 CSV 저장</button><label class="btn primary" for="csv" tabindex="0">CSV 선택</label><input hidden type="file" id="csv" accept=".csv,text/csv"></div>
+<p id="error" role="alert"></p>
+<details><summary>집계 기준과 파일 형식</summary><p>판매 행은 날짜·채널·상품별로 주문을 중복 없이 집계합니다. 매출은 원 단위이며 주문당 매출은 매출 합계 ÷ 주문 수입니다. 재고는 상품마다 조회 종료일까지의 마지막 재고 수량을 사용합니다.</p><p>광고 행은 매체별 광고비와 광고 기여 매출을 기록합니다. ROAS는 광고 기여 매출 ÷ 광고비 × 100입니다. SNS 행은 콘텐츠별 발행 상태와 도달, 반응 수를 기록합니다. 발행 완료 건만 참여율에 포함합니다.</p><p>증감률은 바로 앞의 같은 일수와 비교합니다. 비교 데이터가 부족하거나 분모가 0이면 대시로 표시합니다. CSV의 빈 숫자 칸은 0으로 처리합니다.</p></details>
+<button id="reset" class="btn wide">기본 가상 데이터로 돌아가기</button></dialog>
+<script>'use strict'
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],el=id=>$('#'+id),set=(q,t)=>$(q).innerHTML=t
+const paths={
+ home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ cart:'M2 3h3l3 13h11l2-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7 5l9 5',
+ growth:'M3 19V5M3 19h18M6 14l5-5 4 3 6-8m-6 0h6v6',
+ ads:'M3 10l14-6v15L3 14zM7 16l1 5h4l-2-5M21 9v5',
+ sns:'M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 7h.2',
+ data:'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 1 0 18 0V6M3 12a9 3.5 0 1 0 18 0',
+ down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',menu:'M3 5h18M3 12h18M3 19h18',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 3v4M16 3v4M3 10h18',
+ export:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',
+ wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-6v4h6',
+ percent:'M5 19L19 5M9 7A2.5 2.5 0 1 1 4 7a2.5 2.5 0 1 1 5 0M20 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'
+}
+const icon=(k,w=19)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const pages=['운영 개요','매출·주문','이익률 분석','상품·재고','광고 성과','SNS 콘텐츠'],ids=['home','cart','growth','box','ads','sns']
+const names=['포레스트 핸드워시','우드 미스트 디퓨저','시더 바디로션','화이트 티 룸스프레이','오크 캔들','모스 핸드크림','베르가못 솝','바질 바디워시']
+const heads=['날짜','구분','채널','항목','주문수','판매수량','상품금액','배송수입','쿠폰할인','상품원가','배송원가','판매수수료','광고비','광고기여매출','재고','안전재고','상태','도달','반응']
+const keys='date type ch item orders units gross ship coupon goods delivery fee cost credit stock safe state reach reacts'.split(' ')
+const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),round=Math.round,fmt=n=>n==null?'—':round(n).toLocaleString('ko-KR'),won=n=>fmt(n)+'원',rate=(a,b)=>b?a/b*100:null,pct=n=>n==null?'—':n.toFixed(1)+'%',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=(s,n)=>new Date(Date.parse(s)+n*86400000).toISOString().slice(0,10),diff=(s,e)=>round((Date.parse(e)-Date.parse(s))/86400000)+1,short=s=>s.slice(5).replace('-','.'),full=s=>s.replaceAll('-','.')
+function sample(){
+ let seed=8713,rnd=()=>((seed=seed*16807%2147483647)-1)/2147483646
+ const list=[],stock=[190,117,78,0,245,11,28,121]
+ for(let i=0;i<180;i++){
+  const day=date('2026-11-30',i-179),factor=(.66+i*.0023)*(1+.12*Math.sin(i*.87)+.12*Math.cos(i*.3))*(.77+.45*rnd())*(i===173?1.46:1)
+  const add=r=>list.push({...r,date:day})
+  names.forEach((item,j)=>{
+   const price=[29000,42000,36000,26000,33000,17500,12500,31000][j]
+   ;['자사몰','스마트스토어','오픈마켓'].forEach((ch,k)=>{
+    const orders=i===179&&j===3?0:round([16,10,9,7,4,5,4,5][j]*[.5,.32,.18][k]*factor*(.5+rnd()))
+    const units=orders+Math.floor(orders*rnd()*.55),gross=units*price,coupon=round(gross*(.02+rnd()*.12)/100)*100,ship=Math.floor(orders*.32)*3000
+    add({type:'판매',ch,item,orders,units,gross,coupon,ship,goods:units*[11700,20200,14900,13200,16100,7500,4200,13800][j],delivery:orders*3100,fee:round((gross-coupon+ship)*[.036,.062,.124][k])})
+   })
+   add({type:'재고',item,stock:(stock[j]+(179-i)*(12-j))%360,safe:[60,45,50,40,25,35,40,30][j]})
+  })
+  ;['검색 광고','소셜 광고','리타기팅'].forEach((ch,k)=>{
+   const cost=round(factor*(.65+rnd()*.7)*[107,84,46][k])*1000
+   add({type:'광고',ch,cost,credit:round(cost*([4.8,3.1,5.5][k]+rnd()*1.4-.75)/100)*100})
+  })
+  if(i%2===1){
+   const state=i===179?'승인 대기':i===177?'검토 중':'발행 완료',reach=state==='발행 완료'?round(3200+rnd()*16000):0
+   add({type:'SNS',item:['공간에 향을 더하는 법','이달의 베스트 셀러','샤워 후 보습 루틴','책상 위 작은 정원','취향별 향 가이드','기프트 세트 소개','퇴근 후의 휴식','나를 위한 홈 스파'][i%9%8],ch:['인스타그램','블로그','숏폼'][i%3],reach,reacts:round(reach*(.016+rnd()*.06)),state})
+  }
+ }
+ return list
+}
+const base=sample()
+let db=base,start,end,lo,hi,page=0,metric='sales',chartRefresh=()=>{},viewRows=[],filter='',productQuery=''
+function use(d){db=d;lo=d[0].date;hi=end=d.at(-1).date;start=[lo,date(hi,-29)].sort().at(-1);go(0)}
+function group(rows,k){
+ const map=new Map()
+ for(let r of rows){if(!map.has(r[k]))map.set(r[k],[]);map.get(r[k]).push(r)}
+ return [...map].map(([name,rs])=>({name,...stats(rs)}))
+}
+function stats(rows){
+ let a=Object.fromEntries(keys.slice(4).map(k=>[k,0]))
+ a.posts=0;a.wait=0
+ for(let r of rows){
+  if(r.type==='판매') for(let k of keys.slice(4,12))a[k]+=r[k]
+  if(r.type==='광고'){a.cost+=r.cost;a.credit+=r.credit}
+  if(r.type==='SNS'){if(r.state==='발행 완료'){a.posts++;a.reach+=r.reach;a.reacts+=r.reacts}else a.wait++}
+ }
+ a.sales=a.gross+a.ship-a.coupon;a.expense=a.goods+a.delivery+a.fee
+ a.profit=a.sales-a.expense;a.margin=rate(a.profit,a.sales);a.roas=rate(a.credit,a.cost);a.avg=a.orders?a.sales/a.orders:null;a.engage=rate(a.reacts,a.reach)
+ return a
+}
+const labels={sales:'매출',orders:'주문',profit:'판매이익',margin:'이익률',roas:'광고 ROAS',cost:'광고비',credit:'광고 기여 매출',avg:'객단가',units:'판매 수량',reach:'도달 합계',posts:'발행 완료',wait:'검토·승인 대기',engage:'참여율',expense:'총 판매비용',coupon:'쿠폰 할인',reacts:'반응 수',goods:'상품 원가',fee:'판매수수료',delivery:'배송 원가',gross:'상품 판매금액',ship:'배송비 수입'}
+const unit=k=>['margin','roas','engage'].includes(k)?'%':['orders','posts','wait','reacts'].includes(k)?'건':k==='units'?'개':k==='reach'?'회':'원'
+const val=(n,k)=>n==null?'—':(unit(k)==='%'?n.toFixed(1):fmt(n))
+const path=(a,x,y)=>a.map((n,i)=>{let X=x(i),Y=y(n);if(!i)return 'M'+X+' '+Y;let h=(x(i-1)+X)/2;return 'C'+h+' '+y(a[i-1])+' '+h+' '+Y+' '+X+' '+Y}).join(' ')
+const colors=['#008868','#6994ec','#f2b363','#9776d7','#78cfb3','#d58888']
+function spark(vals,id){
+ if(vals.length<2)return ''
+ let a=vals.length>16?arr(16,i=>vals[round(i*(vals.length-1)/15)]??0):vals.map(n=>n??0),mn=Math.min(...a),m=Math.max(...a)-mn||1,c=['#009c75','#5685e2','#a073d8','#e29a35'][id],p=path(a,i=>i*90/(a.length-1),v=>33-(v-mn)*29/m)
+ return '<svg class="spark" viewBox="0 0 91 40"><defs><linearGradient id="s'+id+'" x2="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><path fill="url(#s'+id+')" d="'+p+'V40H0Z"/><path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="2.2"/></svg>'
+}
+function kpis(list,a,b,daily){
+ return '<div class="kpis">'+list.map((k,i)=>{
+ const delta=b&&b[k]&&a[k]!=null?(unit(k)==='%'?a[k]-b[k]:(a[k]-b[k])/Math.abs(b[k])*100):null
+ return '<article class="kpi"><div class="khead">'+labels[k]+icon(({sales:'wallet',orders:'cart',margin:'percent',roas:'ads',posts:'sns',units:'box'})[k]||'growth')+'</div><strong>'+val(a[k],k)+'<small>'+(a[k]===null?'':unit(k))+'</small></strong><div class="kbottom"><b class="change '+(delta==null?'gray':delta<0?'down':'')+'">'+(delta===null?'—':(delta<0?'↓ ':delta>0?'↑ ':'')+Math.abs(delta).toFixed(1)+(unit(k)==='%'?'%p':'%'))+'</b><span>직전 기간 대비</span></div>'+spark(daily.map(d=>d[k]),i)+'</article>'
+ }).join('')+'</div>'
+}
+function panel(title,body,btn=''){return '<article class="panel"><div class="panelhead"><h2>'+title+'</h2>'+btn+'</div>'+body+'</article>'}
+const more=n=>'<button class="more" data-go="'+n+'">전체 보기'+icon('right',15)+'</button>'
+const table=(cols,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+cols.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p class="empty">표시할 내역이 없습니다.</p>')+'</div>'
+const pill=(s,c='')=>'<span class="pill '+c+'">'+esc(s)+'</span>'
+function tabs(opts,current,attr){return '<div class="tabs">'+opts.map(([k,t])=>'<button data-'+attr+'="'+k+'" class="'+(k===current?'on':'')+'">'+t+'</button>').join('')+'</div>'}
+function donut(rs,k,caption){
+ const entries=rs.filter(r=>r[k]>0).sort((a,b)=>b[k]-a[k]),total=entries.reduce((s,r)=>s+r[k],0)
+ if(!total)return '<p class="empty">표시할 내역이 없습니다.</p>'
+ let off=0,arcs='',list=''
+ entries.forEach((e,i)=>{
+ const percent=e[k]/total*100,color=colors[i%colors.length],gap=entries.length===1?0:Math.min(.6,percent*.12)
+ arcs+='<circle cx="55" cy="55" r="46" pathLength="100" stroke="'+color+'" stroke-width="16" stroke-dasharray="'+(percent-gap)+' 100" stroke-dashoffset="'+(-off)+'" fill="none"/>'
+ off+=percent
+ list+='<div class="row"><span class="key"><i class="dot" style="background:'+color+'"></i>'+esc(e.name)+'</span><b>'+fmt(e[k])+unit(k)+'</b><em>'+pct(percent)+'</em></div>'
+ })
+ return '<div class="donut"><svg viewBox="0 0 110 110"><g transform="rotate(-90 55 55)">'+arcs+'</g></svg><div>'+caption+'<b>'+(total>=1000000?fmt(total/10000)+'만':fmt(total))+unit(k)+'</b></div></div><div class="channels">'+list+'</div>'
+}
+function visual(name){
+ const i=names.indexOf(name),c=['#894a29','#ba8955','#d7c9a9','#809284','#d18e54','#cba89b','#deb96b','#607451'][i]||'#95a4b5'
+ let shape=i===1?'<path d="M18 24L9 3M19 23l-2-21M21 23l8-20M21 23l4-18M20 22L13 6" stroke="#735537"/><rect x="15" y="16" width="10" height="6" rx="1" fill="#282922"/><rect x="9" y="20" width="22" height="17" rx="4"/>':i===4||i===6?'<rect x="8" y="13" width="24" height="21" rx="5"/><ellipse cx="20" cy="13" rx="12" ry="4" fill="#faf2da"/>':i===5?'<path d="M9 5H31L27 32H13Z"/><path d="M13 32H27V37H13Z" fill="#2e3129"/>':'<path d="M16 11V6H24V11M20 6V3H30" stroke="#292a27" stroke-width="2" fill="#292a27"/><rect x="10.5" y="10" width="19" height="27" rx="5"/>'
+ return '<svg width="40" height="40" viewBox="0 0 40 40" fill="'+c+'"><rect width="40" height="40" fill="#f2efe8"/>'+shape+'<rect x="13" y="20" width="14" height="10" rx="1" fill="#fffcf4"/><text x="20" y="26" font-size="4.5" letter-spacing="0" text-anchor="middle" fill="#36332c">Lume</text></svg>'
+}
+function item(name,id){return '<div class="prod">'+(id?'<span class="rank">'+id+'</span>':'')+visual(name)+esc(name)+'</div>'}
+function graph(data,prev){
+ const box=$('.chart');if(!box)return
+ const w=box.clientWidth,h=box.clientHeight,L=w<450?46:59,R=w-15,T=15,B=h-30
+ const a=data.map(r=>r[metric]||0),b=prev.map(r=>r[metric]||0),low=Math.min(0,...a,...b),high=Math.max(...a,...b,1)
+ const mag=10**Math.floor(Math.log10((high-low)/4)),step=Math.ceil((high-low)/4/mag)*mag,mn=Math.floor(low/step)*step,mx=Math.ceil(high/step)*step
+ const x=i=>L+(R-L)*(a.length===1?.5:i/(a.length-1)),y=v=>T+(B-T)*(mx-v)/(mx-mn)
+ const axis=v=>Math.abs(v)>=10000?+(v/10000).toFixed(2)+'만':fmt(v)
+ let svg='<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#20bc8f" stop-opacity=".24"/><stop offset="1" stop-color="#20bc8f" stop-opacity=".01"/></linearGradient></defs>'
+ for(let n=mn;n<=mx;n+=step)svg+='<path d="M'+L+' '+y(n)+'H'+R+'" stroke="#e8edea" stroke-dasharray="4 4"/><text x="'+(L-10)+'" y="'+(y(n)+4)+'" text-anchor="end">'+axis(n)+'</text>'
+ const count=Math.min(a.length,w<450?4:7)
+ for(let j=0;j<count;j++){let i=round(j*(a.length-1)/Math.max(count-1,1));svg+='<text x="'+x(i)+'" y="'+(h-3)+'" text-anchor="middle">'+short(data[i].day)+'</text>'}
+ const p=path(a,x,y)
+ if(b.length)svg+='<path d="'+path(b,x,y)+'" fill="none" stroke="#afbfba" stroke-dasharray="5 5" stroke-width="2.2"/>'
+ svg+='<path d="'+p+'V'+B+'H'+L+'Z" fill="url(#area)"/><path d="'+p+'" fill="none" stroke="#008665" stroke-width="3" stroke-linejoin="round"/><g id="point"></g>'
+ box.innerHTML='<svg>'+svg+'</svg><div class="tip"></div>'
+ let active=a.indexOf(Math.max(...a))
+ function focus(i){active=i;const X=x(i),Y=y(a[i]),tip=$('.tip')
+ set('#point','<path d="M'+X+' '+Y+'V'+B+'" stroke="#4f9e88" stroke-dasharray="4 4"/><circle cx="'+X+'" cy="'+Y+'" r="5.7" fill="#008665" stroke="white" stroke-width="2.5"/>')
+ tip.innerHTML='<small>'+full(data[i].day)+'</small>'+val(data[i][metric],metric)+(data[i][metric]==null?'':unit(metric))
+ tip.style.left=Math.max(0,X+tip.offsetWidth+20>w?X-tip.offsetWidth-14:X+12)+'px';tip.style.top=Math.max(1,Math.min(Y-48,B-60))+'px'
+ }
+ focus(active)
+ box.onpointermove=e=>focus(Math.min(a.length-1,Math.max(0,round((e.clientX-box.getBoundingClientRect().left-L)/(R-L)*(a.length-1)))))
+ box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();focus(Math.max(0,Math.min(a.length-1,active+(e.key==='ArrowLeft'?-1:1))))}}
+}
+
+const stockTag=r=>!r?pill('미등록','gray'):!r.stock?pill('품절','red'):r.stock<=r.safe?pill('재고 부족','amber'):pill('정상')
+function daily(rows,d,n){
+ const map=new Map()
+ rows.forEach(r=>{if(!map.has(r.date))map.set(r.date,[]);map.get(r.date).push(r)})
+ return arr(n,i=>{const day=date(d,i);return {day,...stats(map.get(day)||[])}})
+}
+function draw(){
+ const n=diff(start,end),prior=date(start,-n)
+ const rows=db.filter(r=>r.date>=start&&r.date<=end),last=prior>=lo?db.filter(r=>r.date>=prior&&r.date<start):[]
+ const a=stats(rows),b=last.length?stats(last):null,days=daily(rows,start,n),past=b?daily(last,prior,n):[]
+ const sales=rows.filter(r=>r.type==='판매'),ads=rows.filter(r=>r.type==='광고'),posts=rows.filter(r=>r.type==='SNS').reverse()
+ const inventory=new Map(db.filter(r=>r.type==='재고'&&r.date<=end).map(r=>[r.item,r]))
+ const alert=[...inventory.values()].filter(r=>r.stock<=r.safe).sort((a,b)=>a.stock-b.stock)
+ const channels=group(sales,'ch').sort((a,b)=>b.sales-a.sales),products=group(sales,'item').sort((a,b)=>b.sales-a.sales),media=group(ads,'ch')
+ const trend=(options)=>{
+ if(!options.includes(metric))metric=options[0]
+ return panel(labels[metric]+' 추이','<div class="legend"><span class="key"><i class="swatch"></i>선택 기간</span>'+(b?'<span class="key"><i class="swatch dashed"></i>직전 '+n+'일</span>':'')+'<span>단위 '+unit(metric)+'</span></div><div tabindex="0" class="chart" aria-label="좌우 방향키로 날짜별 값 보기"></div>',tabs(options.map(k=>[k,labels[k]]),metric,'metric'))}
+ const wrap=(u,v)=>'<div class="panels">'+u+v+'</div>'
+ const salesPie=()=>panel('채널별 매출 비중',donut(channels,'sales','총매출'))
+ const headline=[['sales','orders','profit','margin'],['sales','orders','units','avg'],['sales','expense','profit','margin'],['sales','units','orders','margin'],['cost','credit','roas','sales'],['posts','wait','reach','engage']][page]
+ let html=kpis(headline,a,b,days)
+ const productsList=products.slice()
+ for(const name of inventory.keys())if(!products.some(r=>r.name===name))productsList.push({name,...stats([])})
+ const search='<input class="search" placeholder="상품 검색" aria-label="상품 검색">'
+ const stockList=alert.slice(0,4).map(r=>'<div class="stockrow">'+visual(r.item)+'<div><b>'+esc(r.item)+'</b><small>남은 수량 '+fmt(r.stock)+'개 &nbsp; / &nbsp; 안전재고 '+fmt(r.safe)+'개</small></div>'+stockTag(r)+'</div>').join('')
+ const chTable=(list)=>table(['판매 채널','주문 수','상품 판매금액','배송비 수입','쿠폰 할인','매출','객단가'],list.map(r=>[esc(r.name),fmt(r.orders),won(r.gross),won(r.ship),won(r.coupon),won(r.sales),r.avg==null?'—':won(r.avg)]))
+ const profitTable=(list)=>table(['판매 채널','매출','상품 원가','배송 원가','판매수수료','판매이익','원가율','이익률'],list.map(r=>[esc(r.name),won(r.sales),won(r.goods),won(r.delivery),won(r.fee),won(r.profit),pct(rate(r.expense,r.sales)),pill(pct(r.margin),r.profit<0?'red':'')]))
+ const totals=[...channels,{name:'합계',...a}]
+ if(page===0){
+ html+=wrap(trend(['sales','orders','profit']),salesPie())
+ html+=wrap(panel('상품별 매출 순위',table(['상품명','판매 수량','매출','이익률'],products.slice(0,4).map((r,i)=>[item(r.name,i+1),fmt(r.units)+'개',won(r.sales),pct(r.margin)]),'simple'),more(3)),panel('재고 알림<span class="count">'+alert.length+'</span>',stockList||'<p class="empty">재고 알림이 없습니다.</p>',more(3)))
+ }
+ if(page===1){
+ html+=wrap(trend(['sales','orders','units']),salesPie())+panel('판매 채널별 정산',chTable(totals))
+ html+='<br>'+panel('일자별 매출',table(['날짜','주문','판매 수량','매출','판매이익','이익률'],days.slice().reverse().map(d=>[full(d.day),fmt(d.orders),fmt(d.units),won(d.sales),won(d.profit),pct(d.margin)])))
+ }
+ if(page===2){
+ html+='<div class="panels">'+panel('판매이익 계산','<div class="ledger">'+['gross','ship','coupon','sales','goods','delivery','fee','profit'].map(k=>'<div class="row '+(['sales','profit'].includes(k)?'total':'')+'"><span>'+labels[k]+'</span><b>'+(['coupon','goods','delivery','fee'].includes(k)?'− ':'')+won(a[k])+'</b></div>').join('')+'</div>')+panel('추가 할인 시뮬레이션','<p class="note">상품 판매금액을 기준으로 쿠폰 할인을 더할 때 이익률 변화를 확인하세요.</p><label class="row slider" for="extra">추가 할인율<b id="percent"></b></label><input type="range" id="extra" min="0" max="50" value="5" step="1"><div class="result" id="result"></div><p class="note">원가와 수수료는 고정합니다. 광고비와 고정비는 판매이익 계산에서 제외합니다.</p>')+'</div>'
+ html+=panel('채널별 이익률',profitTable(totals))
+ html+='<br>'+panel('상품별 이익률',table(['상품명','매출','총 판매비용','판매이익','원가율','이익률'],products.map(r=>[item(r.name),won(r.sales),won(r.expense),won(r.profit),pct(rate(r.expense,r.sales)),pct(r.margin)])))
+ }
+ if(page===3)html+=panel('상품 판매 및 재고 현황','<div id="productTable"></div><p class="note">재고는 조회 종료일 기준 마지막 기록입니다.</p>','<div class="headright">'+tabs([['','전체'],['low','부족'],['out','품절']],filter,'filter')+search+'</div>')
+ if(page===4)html+=wrap(trend(['cost','credit']),panel('매체별 광고비',donut(media,'cost','총 광고비')))+panel('매체별 성과',table(['광고 매체','광고비','광고 기여 매출','ROAS'],[...media,{name:'합계',...a}].map(r=>[esc(r.name),won(r.cost),won(r.credit),pct(r.roas)]))+'<p class="note">광고 기여 매출은 이미 집계한 전체 매출에 다시 더하지 않습니다.</p>')
+ if(page===5)html+=wrap(trend(['reach','reacts']),panel('채널별 발행 비중',donut(group(posts,'ch'),'posts','발행 완료')))+panel('콘텐츠 운영 내역',table(['등록일','주제','채널','상태','도달','반응','참여율'],posts.map(r=>[full(r.date),esc(r.item),esc(r.ch),pill(r.state,r.state==='발행 완료'?'':'amber'),fmt(r.reach),fmt(r.reacts),pct(rate(r.reacts,r.reach))])))
+ set('#body',html)
+ el('calendar').innerHTML=icon('calendar',17)+full(start)+' – '+full(end)+icon('down',15)
+ el('tag').textContent=db===base?'가상 데이터':'불러온 CSV'
+ el('status').textContent=(db===base?'가상 브랜드의 예시 수치입니다.':'선택한 파일을 이 브라우저에서만 사용합니다.')+'  '+(b?'직전 '+n+'일과 비교합니다.':'직전 기간 데이터가 부족합니다.')
+ if(page===2){
+ const calc=()=>{let per=+el('extra').value,x=round(a.gross*per/100),s=a.sales-x,p=a.profit-x
+ el('percent').textContent=per+'%';set('#result',[['추가 할인액',won(x)],['예상 판매이익',won(p)],['예상 이익률',s>0?pct(rate(p,s)):'—']].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join(''))}
+ el('extra').oninput=calc;calc()
+ }
+ let show=rows
+ if(page===3){
+ const filtered=()=>productsList.filter(r=>{let v=inventory.get(r.name);return r.name.toLowerCase().includes(productQuery.toLowerCase())&&(!filter||v&&(filter==='low'?v.stock>0&&v.stock<=v.safe:!v.stock))})
+ const listing=()=>{
+ const list=filtered()
+ set('#productTable',table(['상품명','판매 수량','매출','판매이익','이익률','현재 재고','안전재고','상태'],list.map(r=>{let v=inventory.get(r.name);return [item(r.name),fmt(r.units),won(r.sales),won(r.profit),pct(r.margin),fmt(v?.stock),fmt(v?.safe),stockTag(v)]})))
+ viewRows=rows.filter(r=>['재고','판매'].includes(r.type)&&list.some(t=>t.name===r.item))
+ }
+ $('.search').value=productQuery;$('.search').oninput=e=>{productQuery=e.target.value;listing()};listing()
+ }else viewRows=page===4?ads:page===5?posts:page===0?show:sales
+ chartRefresh=()=>graph(days,past)
+ chartRefresh()
+}
+function go(i){page=i;metric='sales';filter='';productQuery='';document.body.classList.remove('open');set('h1',pages[i]);$$('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));draw();window.scrollTo(0,0)}
+set('nav',pages.map((n,i)=>'<button data-go="'+i+'">'+icon(ids[i])+n+'</button>').join(''))
+set('#manager',icon('data')+'데이터 관리')
+set('#menu',icon('menu',23))
+set('#download',icon('export',17)+'CSV 저장')
+el('download').title='조회 중인 원본 행을 CSV로 저장'
+el('download').setAttribute('aria-label','현재 조회 내역 CSV 저장')
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ if(b.dataset.go!==undefined)go(+b.dataset.go)
+ if(b.dataset.metric){metric=b.dataset.metric;draw()}
+ if(b.dataset.filter!==undefined){filter=b.dataset.filter;draw()}
+ if(b.classList.contains('close'))b.closest('dialog').close()
+})
+el('menu').onclick=()=>document.body.classList.add('open')
+el('exit').onclick=el('scrim').onclick=()=>document.body.classList.remove('open')
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')})
+window.onresize=()=>chartRefresh()
+document.fonts.ready.then(()=>chartRefresh())
+el('manager').onclick=()=>{document.body.classList.remove('open');el('error').textContent='';el('source').showModal()}
+el('calendar').onclick=()=>{
+ for(let id of ['start','end']){el(id).min=lo;el(id).max=hi}
+ el('start').value=start;el('end').value=end
+ el('spanmsg').textContent='조회 가능 기간  '+full(lo)+' – '+full(hi)
+ set('#quick',[7,30,90,0].map(n=>'<button type="button" class="btn" data-days="'+n+'">'+(n?'최근 '+n+'일':'전체 기간')+'</button>').join(''))
+ $$('[data-days]').forEach(btn=>btn.onclick=()=>{let n=+btn.dataset.days;el('start').value=n?[lo,date(hi,1-n)].sort().at(-1):lo;el('end').value=hi;$$('[data-days]').forEach(b=>b.classList.toggle('on',b===btn))})
+ el('dates').showModal()
+}
+el('dateform').onsubmit=e=>{e.preventDefault();if(el('end').value<el('start').value){el('spanmsg').textContent='종료일이 시작일보다 빠릅니다.';return}start=el('start').value;end=el('end').value;el('dates').close();draw()}
+function save(rows,name){
+ const cell=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
+ const text=[heads.join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n')
+ const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}))
+ const link=document.createElement('a');link.href=url;link.download=name+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function parse(text){
+ let lines=[],row=[],v='',quoted=false
+ for(let i=0;i<=text.length;i++){let ch=text[i]??'\n'
+ if(ch==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(ch===','||ch==='\n')){row.push(v.trim());v='';if(ch==='\n'){if(row.some(Boolean))lines.push(row);row=[]}}
+ else v+=ch}
+ if(quoted||lines.shift()?.join('|')!==heads.join('|')||!lines.length||lines.length>60000)throw Error('열 이름과 순서, 행 수를 확인하세요. 최대 60,000행까지 지원합니다.')
+ const result=lines.map((line,i)=>{
+ let r={}
+ const problem=()=>{throw Error((i+2)+'행의 항목, 날짜 또는 숫자를 확인하세요.')}
+ if(line.length!==heads.length)problem()
+ keys.forEach((k,j)=>{let t=line[j];if(t.length>120)problem();if(j>=4&&j!==16){t=t.replaceAll(',','');if(!/^\d{0,11}$/.test(t))problem();r[k]=+t}else r[k]=t})
+ if(!/^20\d\d-\d\d-\d\d$/.test(r.date)||!isFinite(Date.parse(r.date))||date(r.date,0)!==r.date||!['판매','재고','광고','SNS'].includes(r.type))problem()
+ if(r.type!=='광고'&&!r.item||r.type!=='재고'&&!r.ch||r.type==='SNS'&&!r.state)problem()
+ return r
+ }).sort((a,b)=>a.date.localeCompare(b.date))
+ if(diff(result[0].date,result.at(-1).date)>730)throw Error('2년 이내의 자료를 선택하세요.')
+ return result
+}
+el('download').onclick=()=>save(viewRows,pages[page]+'_'+start+'_'+end)
+el('sample').onclick=()=>save(base,'Lume_가상데이터')
+el('reset').onclick=()=>{use(base);el('source').close()}
+el('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return
+ try{if(f.size>12000000)throw Error('12MB 이하 파일을 선택하세요.');const data=parse(await f.text());use(data);el('source').close()}
+ catch(x){el('error').textContent=x.message}
+ e.target.value=''
+}
+$('label[for="csv"]').onkeydown=e=>{if(e.key==='Enter')el('csv').click()}
+use(base)
+
+function applyView(){go(location.hash==='#margin'?2:0)}
+window.addEventListener('hashchange',applyView)
+applyView()</script></body></html>
