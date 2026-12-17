@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#faf9f6">
 <link rel="preload" as="font" href="assets/type/Pre.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/type/Instrument-Italic.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script src="header.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -53,19 +53,14 @@
 <section class="delivery" aria-labelledby="delivery-title">
 <div class="plan">
 <p class="label">제작 방식과 확장 계획</p>
-<h4 id="delivery-title">한 번 입력한 상품 정보로<br>판매 채널별 등록 파일까지</h4>
-<p>현재는 상품별로 상세페이지 한 편을 자동 제작합니다. 비가리코는 사진 11장으로 6개 섹션을, 레고는 사진 13장으로 7개 섹션을 구성했습니다.</p>
-<p>다음 단계에서는 <strong>각 판매 채널의 HTML 정책에 맞춰 상세페이지와 상품 등록 정보를 나눠 생성</strong>할 계획입니다. 담당자는 미리보기로 검수한 뒤 해당 채널의 폴더에서 바로 등록할 파일을 찾을 수 있습니다.</p>
+<h4 id="delivery-title">상품 정보는 한 번만 입력하고<br>등록 자료는 채널에 맞게</h4>
+<p>현재는 상품별 상세페이지를 자동 제작합니다. 다음 단계에서는 <strong>판매 채널별 HTML 정책에 맞춰 상세페이지와 등록 정보를 각각 생성</strong>할 계획입니다.</p>
 </div>
-<div class="filetree" role="group" aria-label="비가리코 채널별 출력 폴더 구성 예시">
-<div class="root"><b>비가리코_상세페이지</b><span>출력 예시 · 확장 예정</span></div>
-<ul>
-<li><b>스마트스토어</b><div><span>상세페이지.html</span><span>이미지</span><span>상품명_검색태그_SEO.txt</span></div></li>
-<li><b>쿠팡</b><div><span>상세페이지.html</span><span>이미지</span><span>상품명_검색어_검색필터.txt</span></div></li>
-<li><b>카페24</b><div><span>상세페이지.html</span><span>이미지</span><span>SEO설정.txt</span></div></li>
-<li><b>공통</b><div><span>전체_이미지형_상세페이지.jpg</span></div></li>
-<li class="preview-file">미리보기.html</li>
-</ul></div>
+<dl class="channels" aria-label="채널별 등록 정보 예시">
+<div><dt>스마트스토어</dt><dd>상품명, 검색 태그, 검색 최적화 문구</dd></div>
+<div><dt>쿠팡</dt><dd>상품명, 검색어, 검색 필터</dd></div>
+<div><dt>카페24</dt><dd>검색 결과에 표시할 페이지 제목과 설명</dd></div>
+</dl>
 </section></article>
 <article class="case">
 <a class="media social" href="projects/social.html" target="_blank" rel="noopener" aria-label="SNS 승인과 발행 과정 시연"><img src="projects/cover0.webp" alt="AI 뉴토픽 1호" loading="lazy"><img src="projects/cover1.webp" alt="AI 뉴토픽 2호" loading="lazy"><img src="projects/cover2.webp" alt="AI 뉴토픽 3호" loading="lazy"></a>
@@ -81,7 +76,7 @@
 <p class="fine">실제 회사와 거래 정보는 제외하고 가상 브랜드와 예시 데이터를 사용했습니다.</p>
 <div class="links"><a href="projects/lume.html" target="_blank" rel="noopener">대시보드 체험 <span aria-hidden="true">↗</span></a><a href="projects/lume.html#margin" target="_blank" rel="noopener">할인율 시뮬레이션 <span aria-hidden="true">↗</span></a></div>
 </div></article>
-<article class="site-build"><div><p class="label">04 &nbsp; / &nbsp; This website</p><h3>포트폴리오 웹사이트</h3></div><p>이 사이트도 AI와 함께 만들었습니다. 기획과 화면 설계부터 반응형 HTML·CSS 구현, JavaScript 인터랙션, GitHub Pages 배포까지 직접 진행했습니다.</p><a class="textlink" href="https://github.com/gy4778/portfolio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></article>
+<article class="site-build"><div><p class="label">04 &nbsp; / &nbsp; This website</p><h3>포트폴리오 웹사이트</h3></div><p>이 포트폴리오도 AI와 함께 기획하고 제작했습니다. PC와 모바일에 맞춰 화면을 설계하고 작품 확대와 자동화 시연을 구현한 뒤 직접 배포했습니다.</p></article>
 </section>
 <section id="commerce" class="block wrap">
 <div class="kicker"><span>03</span> 온라인 MD</div>
