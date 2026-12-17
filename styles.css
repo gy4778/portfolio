@@ -701,5 +701,14 @@ h1 em, h2 em { font-family: var(--font-display-accent); font-weight: 400; letter
 .early-list{margin:0;word-break:keep-all}
 .early-list>div{display:grid;grid-template-columns:34% 1fr;gap:4%;align-items:center;border-top:1px solid var(--rule);padding:clamp(24px,2.35vw,34px) 0;line-height:1.6}
 .early-list dt{font-weight:650}
+.pdf-row{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:clamp(34px,3.2vw,52px)}
+.pdf-download{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:50px;padding:0 24px;background:#f8f8fa;color:var(--ink);border-radius:30px;font-size:17px;font-weight:610;letter-spacing:-.025em}
+.pdf-download svg{transition:transform .22s ease}
+.pdf-download:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.pdf-download:hover{background:#e6e6eb}
+@media(prefers-reduced-motion:no-preference){.pdf-download:is(:hover,:focus-visible) svg{transform:translateY(3px)}}
+#pdf-info{color:#d0d0d5;font-size:15px;letter-spacing:.01em}
+@media(max-width:480px){.pdf-row{column-gap:16px}.pdf-download{min-height:46px;gap:14px;padding:0 18px;font-size:16px}#pdf-info{font-size:13px}}
+@media(max-width:355px){.pdf-row{align-items:flex-start;flex-direction:column}}
 .early-list dd{margin:0;color:var(--muted);line-height:inherit;text-wrap:pretty}
 @media(max-width:800px){.early-grid{grid-template-columns:1fr;gap:44px;margin:0 0 48px}.early-grid figcaption{margin-top:15px}.early-list>div{grid-template-columns:1fr;gap:9px;padding:23px 0}.early-list dd{font-size:15px}}
