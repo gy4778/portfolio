@@ -88,7 +88,10 @@ summary::-webkit-details-marker{display:none}
 .spread-title h4{font:italic 400 6.87cqw/1 Instrument,serif;letter-spacing:-.04em;color:var(--tone);margin:0 0 1.42cqw -.25cqw}
 .spread-title strong{font-size:1.52cqw;letter-spacing:-.04em}
 .spread-title p{font-size:1.23cqw;color:#444845;line-height:1.65;margin-top:.95cqw}
-.full-link{display:inline-block;margin-top:1.5cqw;color:var(--tone);font-size:1.15cqw;font-weight:650;border-bottom:1px solid;padding-bottom:.3cqw}
+.full-link{display:inline-flex;align-items:center;justify-content:center;gap:18px;max-width:100%;min-height:50px;margin-top:32px;padding:0 22px;background:var(--tone);color:#fff;border-radius:7px;font-size:clamp(15px,1.2cqw,17px);font-weight:640;line-height:1.4;transition:filter .2s}
+.full-link span{font:19px/1 Arial,sans-serif;transition:transform .2s}
+.full-link:hover,.full-link:focus-visible{filter:brightness(.86)}
+.full-link:hover span{transform:translate(2px,-2px)}
 .spec{color:#4c504f;font-size:1.02cqw}
 .spec div{border-top:1px solid #29292950;padding:.65cqw 0}
 .spec b{color:var(--ink);font-weight:620}
@@ -119,7 +122,7 @@ summary::-webkit-details-marker{display:none}
 .spread-title h4{font-size:min(19cqw,80px);margin-block:0 13px}
 .spread-title strong{font-size:18px}
 .spread-title p{font-size:14px;margin-top:8px}
-.full-link{margin-top:16px;padding-bottom:4px}
+.full-link{width:100%;min-height:52px}
 .spec{width:100%}
 .spec div{padding:7px 0}
 .spec small{margin-top:7px}
@@ -133,7 +136,6 @@ summary::-webkit-details-marker{display:none}
  .spread-title b,.spread-title strong{display:block}
  .spread-title h4{margin-block:10px 24px}
  .spread-title p{margin-top:16px;line-height:1.75}
- .full-link{margin-top:26px}
  .spec div{padding-block:13px}
  .spec small{margin-top:21px;line-height:1.6}
  .panel span{margin-bottom:16px}
@@ -144,7 +146,6 @@ summary::-webkit-details-marker{display:none}
   .spread-info{row-gap:40px;column-gap:5%;margin-bottom:clamp(56px,6.2cqw,64px)}
   .spread-title h4{margin-block:10px 25px}
   .spread-title p{margin-top:16px}
-  .full-link{margin-top:26px}
   .spec div{padding-block:15px}
   .spec small{margin-top:22px}
  }
@@ -152,7 +153,6 @@ summary::-webkit-details-marker{display:none}
   .spread{padding-block:28px 18px}
   .spread-info{gap:32px;margin-bottom:56px}
   .spread-title h4{margin-block:8px 20px}
-  .full-link{margin-top:22px}
   .spec div{padding-block:12px}
   .spec small{margin-top:16px}
   .panel span{margin-bottom:14px}
