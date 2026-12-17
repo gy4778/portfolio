@@ -189,12 +189,36 @@ dialog{margin:auto;max-width:min(94vw,470px);background:white;padding:16px;borde
 dialog div{display:flex;align-items:center;justify-content:space-between;font-size:16px}dialog button{font-weight:740;padding:12px;color:var(--blue)}
 #subject{font-size:23px}.post{background:#fff}.avatar{background:#bfb8fa}.avatar:after{background:#5944db}.demo{font-size:23px}
 @media(max-width:860px){.shell{width:100%!important;height:auto!important}main{width:100%;padding:30px 6vw;transform:none!important}.tools{display:none}.tag{font-size:13px}h1{font-size:clamp(25px,6vw,36px);margin:18px 0 12px}.lead{font-size:17px}.flow{display:block;margin-top:30px}section{display:flex;flex-direction:column-reverse;max-width:370px;margin:22px auto}section+section:before{display:none}.copy{padding-top:18px;margin:0}h2{font-size:23px}.copy p{font-size:17px;margin-top:6px}.copy br{display:none}.stage{height:330px;transform:scale(.93)}.demo{position:sticky;bottom:6px;flex-wrap:wrap;padding:14px;gap:10px;font-size:15px}.demo b{display:none}#notice{flex-basis:100%}.demo button{font-size:14px;padding:10px 13px}}
+
+.stage{transition:transform .38s ease,opacity .34s ease}
+.flow section.upcoming .stage{opacity:.32}
+.flow section.active .news,.flow section.active .row,.flow section.active .poster{animation:enter .38s both}
+.flow section.active :is(.row,.news):nth-child(2){animation-delay:.15s}
+.flow section.active :is(.row,.news):nth-child(3){animation-delay:.3s}
+.flow section.active .news:nth-child(4){animation-delay:.45s}
+.flow section.active .copy{border-color:var(--blue)}
+.flow section.active h2{color:var(--blue)}
+.flow section.active .stage{transform:translateY(-8px)}
+.flow section.active .stage>:first-child:not(.stack){box-shadow:0 0 0 3px #6757dc44,0 12px 40px #19192c14;border-radius:16px}
+.flow section.active .searchbar{background:#eeebff}
+.review .lines{display:none}
+.review h3{margin-bottom:25px}
+.sheet button.row:hover{background:#f3f1ff}
+.post .poster{animation:enter .42s both}
+@keyframes enter{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.flow .row em{font-size:15px}
+#reset{background:white;color:var(--blue);border:1px solid #cec8ff}
+.demo{line-height:1.6;min-height:100px;gap:32px}
+.demo b{white-space:nowrap}
+.sim-label{margin-top:24px;font-size:20px;color:#666579;line-height:1.6}
+@media(max-width:860px){.sim-label{font-size:14px}.demo{gap:12px;position:static}.flow section.active .stage{transform:scale(.93)}.flow section{margin:38px auto}.stage{height:305px}.search{max-width:86vw}.demo b{display:block}.demo #reset{margin-left:auto}.demo #notice{order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <div class="shell"><main>
 <header><div class="tag"><i></i>SOCIAL MEDIA AUTOMATION</div><div class="tools"><small style="color:#5944db">적용 사례</small>Google Sheets <span>×</span> Canva <span>×</span> Instagram</div></header>
 <h1>SNS 콘텐츠 제작·발행 자동화</h1>
-<p class="lead">소재 수집부터 원고 작성, 디자인, 발행까지 하나의 과정으로 연결해 <strong>직접 검토해 승인한 콘텐츠만</strong> 정해진 주기에 맞춰 발행했습니다.</p>
-<div class="flow">
+<p class="lead">소재 수집부터 원고 작성, 디자인, 발행까지 하나의 과정으로 연결해 <strong>직접 검토해 승인한 콘텐츠만</strong> 정해진 주기에 발행되도록 설계했습니다.</p>
+<p class="sim-label">모의 시연 · 첫 사례는 자동으로 재생됩니다. 다른 주제를 선택하면 직접 승인할 수 있습니다. 실제 계정에는 게시되지 않습니다.</p><div class="flow">
 <section><div class="stage"><div class="search">
 <div class="searchbar"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>AI 뉴스<i>자동 검색</i></div>
 <div class="news"><b>✦</b><div>Gemini 스킬<hr></div></div>
@@ -203,7 +227,7 @@ dialog div{display:flex;align-items:center;justify-content:space-between;font-si
 </div></div><div class="copy"><h2><b>01</b>소재 수집</h2><p>새로운 AI 소식을 자동으로 찾아 <br>카드뉴스 소재를 수집합니다.</p></div></section><section><div class="stage"><div class="sheet">
 <div class="top"><svg width="21" height="26" viewBox="0 0 21 26"><path d="M0 2Q0 0 2 0H14L21 7V24Q21 26 19 26H2Q0 26 0 24Z" fill="#19a465"/><path d="M14 0V7H21" fill="#9be4c3"/><path d="M4 11h13v10H4zM4 16h13M10 11v10" stroke="white" stroke-width="1.5" fill="none"/></svg>Google Sheets</div>
 <div class="row label"><span></span><span>A</span><span>B</span></div>
-<div class="row title"><span>1</span><strong>콘텐츠 주제</strong><em>자동 검사</em></div>
+<div class="row title"><span>1</span><strong>콘텐츠 주제</strong><em>상태</em></div>
 <div id="rows"></div></div></div>
 <div class="copy"><h2><b>02</b>원고 생성·검사</h2><p>시트 한 행에 5장 분량의 원고를 <br>만들고 자동으로 검사합니다.</p></div></section>
 
@@ -212,7 +236,7 @@ dialog div{display:flex;align-items:center;justify-content:space-between;font-si
 <div class="top"><span>발행 전 검토</span><span id="number">EDU001</span></div>
 <h3 id="subject">Gemini 스킬</h3><div class="lines"><i></i><i></i></div>
 <button id="approve"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span>승인</span></button>
-<svg class="pointer" width="51" height="55" viewBox="0 0 51 55"><path d="M6 4L43 27L27 29L36 45L27 50L18 34L7 45Z" fill="#19192c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+</div></div>
 <div class="copy"><h2><b>04</b>직접 검토·승인</h2><p>완성된 카드를 직접 검토하고 <br>발행할 건만 승인합니다.</p></div></section>
 <section><div class="stage"><div class="insta"><div class="top"><div class="avatar"></div>AI 뉴토픽<b>···</b></div>
 <div class="post"><div id="postMessage" hidden></div></div>
@@ -220,39 +244,85 @@ dialog div{display:flex;align-items:center;justify-content:space-between;font-si
 <svg class="clock" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="32" fill="#5944db" stroke="white" stroke-width="4"/><circle cx="35" cy="35" r="18" fill="none" stroke="white" stroke-width="3"/><path d="M35 24V35L43 40" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
 <div class="copy"><h2><b>05</b>정기 발행</h2><p>설정한 주기에 맞춰 승인된 건만 <br>인스타그램에 발행합니다.</p></div></section>
 </div>
-<div class="demo"><b>예시 시연</b><span id="notice" aria-live="polite">행을 선택해 표지를 확인한 뒤 승인해 보세요. 실제 계정에 게시되지 않습니다.</span><button id="tick">다음 발행 시점 보기</button><button id="reset">처음부터</button></div>
+<div class="demo"><b id="mode">자동 시연</b><span id="notice" aria-live="polite"></span><button id="reset">다시 보기</button></div>
 </main></div>
 <dialog><div>표지 디자인 3종<button id="close">닫기 ×</button></div><img alt="카드뉴스 표지"><div><button id="prev">← 이전</button><span id="page"></span><button id="next">다음 →</button></div></dialog><script>
 const $=s=>document.querySelector(s),labels=['Gemini 스킬','발표 자료 초안 검토','GIF 만들기'],pics=['cover0.webp','cover1.webp','cover2.webp']
 function cover(i,n=0){return '<img class="poster" alt="'+labels[i]+' 카드뉴스" src="'+pics[(i+n)%3]+'">'}
 let page=0
 function turn(n){page=(n+3)%3;$('dialog img').src=pics[page];$('#page').innerText=(page+1)+' / 3'}
+const steps=[...document.querySelectorAll('.flow section')]
+let selected=0, timer, state=[], current=-1, playing=false
+const say=(i,text)=>{
+ steps.forEach((step,j)=>{
+   step.classList.toggle('active',i===j)
+   step.classList.toggle('upcoming',playing && j>i)
+ })
+ $('#notice').textContent=text
+ fit()
+}
+function draw(){
+ $('#template').innerHTML=cover(selected)
+ $('.back').innerHTML=cover((selected+1)%3)
+ $('#subject').textContent=labels[selected]
+ $('#number').textContent='EDU00'+(selected+1)
+ $('#approve').disabled=state[selected]!=='검토 중'
+ $('#approve span').textContent=state[selected]==='검토 중'?'승인':state[selected]
+ $('#rows').innerHTML=labels.map((name,i)=>'<button class="row '+(i===selected?'selected':'')+'" aria-pressed="'+(i===selected)+'"><span>'+(i+2)+'</span><strong>'+name+'</strong><em>'+state[i]+'</em></button>').join('')
+ document.querySelectorAll('#rows button').forEach((b,i)=>b.onclick=()=>choose(i))
+ $('.post').innerHTML=current<0?'<div id="postMessage">승인 후 발행됩니다</div>':cover(current)
+}
+function stop(){
+ clearTimeout(timer);playing=false
+ $('#mode').textContent='직접 시연'
+ $('#reset').textContent='자동 시연 다시 보기'
+}
+function pick(i){
+ stop()
+ selected=i
+ draw()
+ say(state[i]==='검토 중'?3:4,state[i]==='검토 중'?'‘'+labels[i]+'’ 표지를 검토하고 승인하면 잠시 후 발행 결과가 표시됩니다.':'‘'+labels[i]+'’ 발행 완료. 다른 주제를 선택할 수 있습니다.')
+}
+function publish(i){
+ state[i]='발행 완료';current=i
+ draw()
+ say(4,'‘'+labels[i]+'’ 발행 완료. '+(state.includes('검토 중')?'시트에서 다른 주제를 선택해 직접 승인해 보세요.':'세 건 모두 발행했습니다.'))
+}
+function approve(){
+ if(state[selected]!=='검토 중')return
+ clearTimeout(timer)
+ const i=selected
+ state[i]='승인 완료';draw()
+ $('.post').innerHTML='<div id="postMessage">발행 예약 완료</div>'
+ say(3,'‘'+labels[i]+'’ 승인 완료. 예약된 발행 시점으로 이동합니다.')
+ timer=setTimeout(()=>{publish(i);$('#mode').textContent=playing?'시연 완료':'직접 시연';playing=false;$('#reset').textContent='다시 보기'},1350)
+}
+function choose(i){
+ if(state[selected]==='승인 완료')publish(selected)
+ pick(i)
+}
+function reset(){
+ clearTimeout(timer)
+ selected=0;current=-1;playing=true;state=labels.map(()=>'검토 중')
+ $('#mode').textContent='자동 시연'
+ $('#reset').textContent='직접 해보기'
+ draw()
+ const messages=['AI 뉴스에서 카드뉴스 소재 세 건을 수집합니다.','주제별로 원고를 생성하고 검사합니다.','‘Gemini 스킬’ 원고를 카드뉴스 템플릿에 적용합니다.','담당자가 검토 후 첫 번째 카드의 발행을 승인하는 예시입니다.']
+ function step(i){
+   say(i,messages[i])
+   timer=setTimeout(()=>i===3?approve():step(i+1),i===3?1450:1150)
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){publish(0);stop();$('#mode').textContent='시연 완료';return}
+ step(0)
+}
+$('#reset').onclick=()=>playing?choose(selected):reset()
+$('#approve').onclick=()=>{stop();approve()}
 $('.stack').onclick=()=>{turn(selected);$('dialog').showModal()}
 $('#prev').onclick=()=>turn(page-1)
 $('#next').onclick=()=>turn(page+1)
 $('#close').onclick=()=>$('dialog').close()
-let selected=0,state=[]
-function show(i){
- $('.post img')?.remove()
- $('#postMessage').hidden=i>=0
- if(i>=0)$('.post').insertAdjacentHTML('beforeend',cover(i))
- else $('#postMessage').innerText='발행 대기 중'
-}
-function draw(){
- $('#template').innerHTML=cover(selected);$('.back').innerHTML=cover(selected,1)
-
- $('#rows').innerHTML=labels.map((name,i)=>'<button class="row '+(i===selected?'selected':'')+'" aria-pressed="'+(i===selected)+'"><span>'+(i+2)+'</span><strong>'+name+'</strong><em>통과</em></button>').join('')
- document.querySelectorAll('#rows button').forEach((b,i)=>b.onclick=()=>{selected=i;draw();$('#notice').innerText='선택한 콘텐츠는 ‘'+labels[i]+'’입니다. 현재 상태는 '+state[i]+'입니다.'})
- $('#subject').innerText=labels[selected];$('#number').innerText='EDU00'+(selected+1)
- $('#approve').disabled=state[selected]!=='검토 중'
- $('#approve span').innerText=state[selected]==='검토 중'?'승인':state[selected]
-}
-function reset(){selected=0;state=['검토 중','검토 중','검토 중'];draw();show(-1);$('#notice').innerText='행을 선택해 표지를 확인한 뒤 승인해 보세요. 실제 계정에 게시되지 않습니다.'}
-$('#reset').onclick=reset
-$('#approve').onclick=()=>{state[selected]='승인 완료';draw();show(-1);$('#notice').innerText='‘'+labels[selected]+'’ 승인 완료. 다음 발행 시점에 결과를 확인하세요.'}
-$('#tick').onclick=()=>{const i=state.indexOf('승인 완료');if(i<0){$('#notice').innerText='승인된 대기 건이 없어 이번 발행을 건너뛰었습니다.';show(-1);$('#postMessage').innerText='발행할 콘텐츠 없음';return}
- state[i]='발행 완료';selected=i;draw();show(i);$('#notice').innerText='‘'+labels[i]+'’ 발행 예시입니다. 검토 중인 행은 그대로 남습니다.'}
 reset()
+
 function fit(){let s=Math.min(innerWidth/1974,1);$('main').style.transform='scale('+s+')';$('main').style.transformOrigin='0 0';$('.shell').style.width=1974*s+'px';$('.shell').style.height=$('main').offsetHeight*s+'px'}
 addEventListener('resize',fit);document.fonts.ready.then(fit);fit()
 </script></html>

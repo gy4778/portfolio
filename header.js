@@ -1,20 +1,62 @@
+const header = document.querySelector(".site-header");
+const links = [...header.querySelectorAll("nav a")];
+const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+let currentLink;
+let framePending = false;
+
+function updateHeader() {
+  framePending = false;
+  const scrolled = window.scrollY > 20;
+  header.classList.toggle("is-scrolled", scrolled);
+
+  // Keep the marker below the fixed header on short viewports.
+  const marker = Math.max(window.innerHeight * 0.4, header.offsetHeight + 8);
+  let nextLink;
+  if (scrolled) {
+    for (const [index, section] of sections.entries()) {
+      if (section.getBoundingClientRect().top <= marker) nextLink = links[index];
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      nextLink = links.at(-1);
+    }
+  }
+
+  if (nextLink === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  nextLink?.setAttribute("aria-current", "location");
+  currentLink = nextLink;
+}
+
+function scheduleUpdate() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(updateHeader);
+}
+
+window.addEventListener("scroll", scheduleUpdate, { passive: true });
+window.addEventListener("resize", scheduleUpdate);
+window.addEventListener("pageshow", scheduleUpdate);
+updateHeader();
+
+const pill = header.querySelector(".pill");
+const label = pill.textContent.trim();
+const animatedLabel = document.createElement("span");
+animatedLabel.className = "pill-text";
+animatedLabel.setAttribute("aria-hidden", "true");
+Array.from(label).forEach((character, index) => {
+  const letter = document.createElement("span");
+  letter.className = "pill-letter";
+  letter.style.setProperty("--letter", index);
+  letter.textContent = character === " " ? "\u00a0" : character;
+  animatedLabel.append(letter);
+});
+pill.setAttribute("aria-label", label);
+pill.replaceChildren(animatedLabel);
+
+;(()=>{
 'use strict'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const menu=$('#menu'),nav=$('#nav'),viewer=$('#viewer')
-function toggle(open){
- nav.classList.toggle('open',open)
- menu.setAttribute('aria-expanded',String(open))
- menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')
-}
-menu.onclick=()=>toggle(!nav.classList.contains('open'))
-document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
-const sections=all('nav a').map(a=>[a,$(a.hash)])
-function mark(){
- const current=sections.filter(([a,s])=>s.getBoundingClientRect().top<=innerHeight*.32).at(-1)
- for (const [a] of sections)if(current?.[0]===a&&$('#contact').getBoundingClientRect().top>innerHeight*.5)a.setAttribute('aria-current','location')
- else a.removeAttribute('aria-current')
-}
-addEventListener('scroll',mark,{passive:true});mark()
+const viewer=$('#viewer')
 let group=[],index=0
 function show(diff){
  index=(index+diff+group.length)%group.length
@@ -26,9 +68,9 @@ function show(diff){
  if(!viewer.open)viewer.showModal()
 }
 function openGallery(imgs,i){group=imgs;index=i;show(0)}
-all('.job').forEach(job=>{
- const images=[...job.querySelectorAll('.zoom img')]
- images.forEach((im,i)=>{im.parentNode.onclick=()=>openGallery(images,i)})
+all('.job, #htr-design').forEach(job=>{
+ const images=[...job.querySelectorAll('.zoom img:not([aria-hidden])')]
+ images.forEach((im,i)=>{im.closest(".zoom").onclick=()=>openGallery(images,i)})
 })
 $('#covers').onclick=()=>openGallery(all('.social img'),0)
 $('#close').onclick=()=>viewer.close()
@@ -36,7 +78,7 @@ $('#prev').onclick=()=>show(-1)
 $('#next').onclick=()=>show(1)
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')toggle(false)
+ 
  if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(e.key==='ArrowRight'?1:-1)
 })
 $('#clip').onclick=async e=>{
@@ -45,3 +87,5 @@ $('#clip').onclick=async e=>{
  catch{const range=document.createRange();range.selectNodeContents(mail.firstChild);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);btn.textContent='주소 선택됨'}
  setTimeout(()=>btn.textContent='주소 복사',2000)
 }
+
+})()
