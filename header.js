@@ -15,12 +15,6 @@ function mark(){
  else a.removeAttribute('aria-current')
 }
 addEventListener('scroll',mark,{passive:true});mark()
-const prints=all('.print')
-function swap(){
- for (const link of prints)link.dataset.place=link.dataset.place==='front'?'back':'front'
- $('#current').textContent=prints[1].dataset.place==='front'?'01 / 02　LEGO® Ideas':'02 / 02　TAMBURINS'
-}
-all('[data-swap]').forEach(btn=>btn.onclick=swap)
 let group=[],index=0
 function show(diff){
  index=(index+diff+group.length)%group.length

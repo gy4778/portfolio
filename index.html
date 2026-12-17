@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#faf9f6">
 <link rel="preload" as="font" href="assets/type/Pre.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/type/Instrument-Italic.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="header.js?v=2" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
 <header class="site-header">
 <div class="wrap bar">
-<a class="brand" href="#top" aria-label="구세연 포트폴리오 처음으로"><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M21 1v40M1 21h40M6.85 6.85l28.3 28.3M6.85 35.15l28.3-28.3" stroke="currentColor" stroke-width="6.2"/></svg>구세연<span>PORTFOLIO</span></a>
+<a class="brand" href="#top" aria-label="구세연 포트폴리오 처음으로">구세연<span>PORTFOLIO</span></a>
 <nav id="nav" aria-label="주요 메뉴"><a href="#about">소개</a><a href="#ai">AI 자동화</a><a href="#commerce">온라인 MD</a><a href="#work">디자인 작업</a></nav>
 <a class="contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
@@ -25,20 +25,11 @@
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
 <div class="intro">
-<p class="role">웹디자이너 <i></i> 온라인 MD <i></i> AI 업무 자동화</p>
 <h1 id="hero-title" lang="en">Design.<br>Commerce.<br><em>Automation.</em></h1>
-<p class="lead">쇼핑몰을 디자인하고 직접 운영해 온 구세연입니다. <br>반복되는 업무를 찾아 AI로 자동화합니다.</p>
-<div class="buttons"><a class="button solid" href="#ai">자동화 프로젝트 보기 <span>↓</span></a><a href="#work" class="button">디자인 작업 보기 <span>↓</span></a></div>
+<p class="lead">웹디자이너이자 온라인 MD인 구세연입니다. <br>쇼핑몰을 운영하며 반복했던 일을 AI로 자동화합니다.</p>
+<div class="buttons"><a class="button" href="#ai">자동화 프로젝트 <span>↓</span></a><a href="#work" class="button">디자인 작업 <span>↓</span></a></div>
 </div>
-<div class="feature" aria-label="대표 프로젝트">
-<svg class="thread" viewBox="0 0 660 590" fill="none" aria-hidden="true"><path d="M-14 252C151 236 59-18 203 39C335 92 227 163 217 112C200 24 644 7 623 238C602 476 303 580 280 489C262 417 397 474 328 540C242 623 3 497 52 352C168 10 603 301 677 147"/></svg>
-<div class="deck" id="deck">
-<a class="print" href="projects/bigalico/index.html" target="_blank" rel="noopener" data-place="back"><img src="projects/bigalico.webp" width="860" height="786" alt="탬버린즈 비가리코 상세페이지 새 창에서 보기"></a>
-<a class="print" href="projects/onestep/index.html" target="_blank" rel="noopener" data-place="front"><img src="projects/onestep.webp" width="860" height="879" fetchpriority="high" alt="레고 폴라로이드 상세페이지 새 창에서 보기"></a>
-</div>
-<svg class="spark" viewBox="0 0 92 92" fill="currentColor" aria-hidden="true"><path d="M46 0C50 35 57 42 92 46C57 50 50 57 46 92C42 57 35 50 0 46C35 42 42 35 46 0Z"/></svg>
-<div class="pager"><span id="current" aria-live="polite">01 / 02　LEGO® Ideas</span><button aria-label="이전 상세페이지" data-swap>←</button><button aria-label="다음 상세페이지" data-swap>→</button></div>
-</div>
+<img class="sculpture" alt="" src="assets/fold.webp" fetchpriority="high" width="1400" height="1400">
 </section>
 <section id="about" class="wrap block">
 <div class="kicker"><span>01</span> About me</div>
@@ -51,15 +42,31 @@
 <section id="ai" class="wrap block">
 <div class="kicker"><span>02</span> AI 업무 자동화</div>
 <h2 class="display" lang="en">AI &amp; <em>Automation.</em></h2>
-<p class="statement">실무를 이해하기 때문에, 무엇을 자동화해야 하는지 알고 있습니다.</p>
-<article class="case">
+<p class="statement">상품 등록, 콘텐츠 발행, 수익 관리에서 반복되는 작업을 줄였습니다.</p>
+<article class="case project" id="production">
 <div class="media product"><a href="projects/bigalico/index.html" target="_blank" rel="noopener"><img src="projects/bigalico.webp" alt="비가리코 상세페이지 보기" width="860" height="786"></a><a href="projects/onestep/index.html" target="_blank" rel="noopener"><img src="projects/onestep.webp" alt="레고 상세페이지 보기" width="860" height="879"></a></div>
-<div class="copy"><p class="label">01 &nbsp; / &nbsp; Product design</p><h3>상품 상세페이지 제작 자동화</h3>
-<p>레이아웃 조합실에서 사진과 문구의 배치를 선택해 JSON으로 저장합니다. 이 설계에 실제 상품 정보와 사진을 연결해 AI로 서로 다른 브랜드의 상세페이지를 제작했습니다.</p>
-<p class="fine">실제 브랜드의 공식 이미지를 활용한 비공식 포트폴리오 시안입니다.</p>
-<div class="links"><a href="projects/studio.html" target="_blank" rel="noopener">조합실 체험 <span aria-hidden="true">↗</span></a><a href="projects/bigalico/index.html" target="_blank" rel="noopener">비가리코 <span aria-hidden="true">↗</span></a><a href="projects/onestep/index.html" target="_blank" rel="noopener">레고 <span aria-hidden="true">↗</span></a></div>
-<details class="method"><summary>제작 방식과 확장 계획</summary><p>비가리코에는 6개 섹션과 사진 11장, 레고에는 다른 구성의 7개 섹션과 사진 13장을 사용했습니다. 검색을 위한 설명과 이미지 대체 문구도 함께 생성합니다. 다음 단계는 판매 채널별 HTML 정책에 맞춰 결과물과 등록 정보를 나누는 작업입니다.</p></details>
-</div></article>
+<div class="copy"><p class="label">01 &nbsp; / &nbsp; Product automation</p><h3>상품 상세페이지 제작 자동화</h3>
+<p>상품에 맞게 레이아웃을 설계하고 상품 정보와 사진을 연결합니다. AI가 섹션별 문구와 사진을 배치하고 검색용 설명과 이미지 대체 문구까지 포함한 HTML을 생성합니다.</p>
+<div class="links"><a href="projects/bigalico/index.html" target="_blank" rel="noopener">비가리코 자동 제작 시안 <span aria-hidden="true">↗</span></a><a href="projects/onestep/index.html" target="_blank" rel="noopener">레고 자동 제작 시안 <span aria-hidden="true">↗</span></a></div>
+<p class="fine">브랜드 사진을 사용한 비공식 포트폴리오 시안입니다.</p>
+</div>
+<section class="delivery" aria-labelledby="delivery-title">
+<div class="plan">
+<p class="label">제작 방식과 확장 계획</p>
+<h4 id="delivery-title">한 번 입력한 상품 정보로<br>판매 채널별 등록 파일까지</h4>
+<p>현재는 상품별로 상세페이지 한 편을 자동 제작합니다. 비가리코는 사진 11장으로 6개 섹션을, 레고는 사진 13장으로 7개 섹션을 구성했습니다.</p>
+<p>다음 단계에서는 <strong>각 판매 채널의 HTML 정책에 맞춰 상세페이지와 상품 등록 정보를 나눠 생성</strong>할 계획입니다. 담당자는 미리보기로 검수한 뒤 해당 채널의 폴더에서 바로 등록할 파일을 찾을 수 있습니다.</p>
+</div>
+<div class="filetree" role="group" aria-label="비가리코 채널별 출력 폴더 구성 예시">
+<div class="root"><b>비가리코_상세페이지</b><span>출력 예시 · 확장 예정</span></div>
+<ul>
+<li><b>스마트스토어</b><div><span>상세페이지.html</span><span>이미지</span><span>상품명_검색태그_SEO.txt</span></div></li>
+<li><b>쿠팡</b><div><span>상세페이지.html</span><span>이미지</span><span>상품명_검색어_검색필터.txt</span></div></li>
+<li><b>카페24</b><div><span>상세페이지.html</span><span>이미지</span><span>SEO설정.txt</span></div></li>
+<li><b>공통</b><div><span>전체_이미지형_상세페이지.jpg</span></div></li>
+<li class="preview-file">미리보기.html</li>
+</ul></div>
+</section></article>
 <article class="case">
 <a class="media social" href="projects/social.html" target="_blank" rel="noopener" aria-label="SNS 승인과 발행 과정 시연"><img src="projects/cover0.webp" alt="AI 뉴토픽 1호" loading="lazy"><img src="projects/cover1.webp" alt="AI 뉴토픽 2호" loading="lazy"><img src="projects/cover2.webp" alt="AI 뉴토픽 3호" loading="lazy"></a>
 <div class="copy"><p class="label">02 &nbsp; / &nbsp; Social media</p><h3>SNS 콘텐츠 제작·발행 자동화</h3>
