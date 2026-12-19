@@ -72,7 +72,46 @@ all('.job, #htr-design').forEach(job=>{
  const images=[...job.querySelectorAll('.zoom img:not([aria-hidden])')]
  images.forEach((im,i)=>{im.closest(".zoom").onclick=()=>openGallery(images,i)})
 })
-$('#covers').onclick=()=>openGallery(all('.social img'),0)
+function openArtwork(images,i){
+ viewer.classList.add('art-view')
+ openGallery(images,i)
+}
+const campaigns=all('.banner-set img')
+campaigns.forEach((im,i)=>im.closest('button').onclick=()=>openArtwork(campaigns,i))
+let entry=null
+const cards=all('.card-series button')
+cards.forEach(button=>{
+ button.onclick=()=>{
+   entry=button
+   openArtwork([button.querySelector('img'),...button.querySelector('template').content.querySelectorAll('img')],0)
+ }
+})
+function fromLink(){
+ const button=cards.find(btn=>'#'+btn.id===location.hash)
+ if(button){
+  $('#content-styles').scrollIntoView({behavior:'instant'})
+  button.focus({preventScroll:true})
+  button.click()
+ }
+}
+viewer.addEventListener('close',()=>{
+ viewer.classList.remove('art-view')
+ if(entry&&location.hash==='#'+entry.id)history.replaceState(null,'','#content-styles')
+ entry=null
+})
+let start
+viewer.addEventListener('touchstart',e=>{
+ start=e.touches.length===1?e.touches[0]:null
+},{passive:true})
+viewer.addEventListener('touchend',e=>{
+ if(!start||!viewer.classList.contains('art-view'))return
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(dx<0?1:-1)
+ start=null
+},{passive:true})
+window.addEventListener('hashchange',fromLink)
+if(location.hash.startsWith('#cards-'))requestAnimationFrame(fromLink)
+
 $('#close').onclick=()=>viewer.close()
 $('#prev').onclick=()=>show(-1)
 $('#next').onclick=()=>show(1)
