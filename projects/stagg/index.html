@@ -174,6 +174,9 @@ h2,.finishes h2,.editions h2{font-size:6.8cqw}.temphead{padding-block:9.8cqw 7cq
 @media(prefers-reduced-motion:reduce){.backing{transition:none}}
 @media print{nav,footer{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.instrument .buttons,.hint,.swatches{display:none}figure,fieldset,dl{break-inside:avoid}}
 #co0:checked~.stage .co0{visibility:visible}#co0:checked~.colorname .co0{display:block}#co0:checked~.swatches label[for="co0"] i{outline:1.8px solid #222}#co0:focus-visible~.swatches label[for="co0"]{outline:3px solid #006bb9}#co0:checked~.backing{background:#dbd3c6}#co1:checked~.stage .co1{visibility:visible}#co1:checked~.colorname .co1{display:block}#co1:checked~.swatches label[for="co1"] i{outline:1.8px solid #222}#co1:focus-visible~.swatches label[for="co1"]{outline:3px solid #006bb9}#co1:checked~.backing{background:#dce1d7}#co2:checked~.stage .co2{visibility:visible}#co2:checked~.colorname .co2{display:block}#co2:checked~.swatches label[for="co2"] i{outline:1.8px solid #222}#co2:focus-visible~.swatches label[for="co2"]{outline:3px solid #006bb9}#co2:checked~.backing{background:#d8dfe8}#co3:checked~.stage .co3{visibility:visible}#co3:checked~.colorname .co3{display:block}#co3:checked~.swatches label[for="co3"] i{outline:1.8px solid #222}#co3:focus-visible~.swatches label[for="co3"]{outline:3px solid #006bb9}#co3:checked~.backing{background:#d6d6d3}#co4:checked~.stage .co4{visibility:visible}#co4:checked~.colorname .co4{display:block}#co4:checked~.swatches label[for="co4"] i{outline:1.8px solid #222}#co4:focus-visible~.swatches label[for="co4"]{outline:3px solid #006bb9}#co4:checked~.backing{background:#ded8d2}#co5:checked~.stage .co5{visibility:visible}#co5:checked~.colorname .co5{display:block}#co5:checked~.swatches label[for="co5"] i{outline:1.8px solid #222}#co5:focus-visible~.swatches label[for="co5"]{outline:3px solid #006bb9}#co5:checked~.backing{background:#e3e1de}
+
+button.rotate-toggle{display:block;margin:16px auto 0;padding:9px 16px;border:1px solid #24242448;border-radius:24px;letter-spacing:0;font-weight:500;font-family:inherit;font-size:13px;line-height:1.45;background:transparent;color:inherit;cursor:pointer}
+@media print{button.rotate-toggle{display:none}}
 </style>
 </head>
 <body id="top">
@@ -228,7 +231,7 @@ h2,.finishes h2,.editions h2{font-size:6.8cqw}.temphead{padding-block:9.8cqw 7cq
 <section class="finishes" id="finish">
 <div class="series"><span>04 &nbsp; Finishes</span><span>Stagg EKG Pro</span></div>
 <h2>내 주방에 어울리는 조합</h2>
-<p>아래 색상을 눌러 본체와 손잡이의 조합을 비교해 보세요.</p>
+<p>본체와 손잡이 조합 6종을 차례로 보여드립니다.</p>
 <fieldset><legend>제품 색상과 손잡이 조합 선택</legend>
 <input type="radio" name="finishOption" id="co0" class="visually-hidden" aria-label="세서미 · 메이플 손잡이" checked><input type="radio" name="finishOption" id="co1" class="visually-hidden" aria-label="우드랜드 · 월넛 손잡이" ><input type="radio" name="finishOption" id="co2" class="visually-hidden" aria-label="스톤 블루 · 월넛 손잡이" ><input type="radio" name="finishOption" id="co3" class="visually-hidden" aria-label="매트 화이트 · 기본 손잡이" ><input type="radio" name="finishOption" id="co4" class="visually-hidden" aria-label="매트 블랙 · 월넛 손잡이" ><input type="radio" name="finishOption" id="co5" class="visually-hidden" aria-label="매트 블랙 · 기본 손잡이" >
 <div class="stage"><div class="cut co0"><img src="editorial-5.webp" alt="세서미 · 메이플 손잡이 조합의 스태그 프로"><div class="caption">01 / 06</div></div><div class="cut co1"><img src="editorial-6.webp" alt="우드랜드 · 월넛 손잡이 조합의 스태그 프로"><div class="caption">02 / 06</div></div><div class="cut co2"><img src="editorial-7.webp" alt="스톤 블루 · 월넛 손잡이 조합의 스태그 프로"><div class="caption">03 / 06</div></div><div class="cut co3"><img src="editorial-8.webp" alt="매트 화이트 · 기본 손잡이 조합의 스태그 프로"><div class="caption">04 / 06</div></div><div class="cut co4"><img src="editorial-9.webp" alt="매트 블랙 · 월넛 손잡이 조합의 스태그 프로"><div class="caption">05 / 06</div></div><div class="cut co5"><img src="editorial-10.webp" alt="매트 블랙 · 기본 손잡이 조합의 스태그 프로"><div class="caption">06 / 06</div></div></div>
@@ -296,5 +299,28 @@ heat.addEventListener("input",update);
 minus.onclick=()=>{heat.stepDown();update()};
 plus.onclick=()=>{heat.stepUp();update()};
 update();
+function rotateGallery(root,frame,advance){
+ const button=document.createElement('button')
+ button.type='button'
+ button.className='rotate-toggle'
+ root.append(button)
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, visible=false,timer
+ function sync(){
+  clearInterval(timer)
+  button.textContent=paused?'▶ 자동 재생':'Ⅱ 일시정지'
+  if(visible&&!paused&&!document.hidden)timer=setInterval(advance,1500)
+ }
+ function pause(){paused=true;sync()}
+ button.onclick=()=>{paused=!paused;sync()}
+ root.addEventListener('click',e=>{if(e.target.closest('.swatches,label,input,.placesNav,.photo'))pause()})
+ root.addEventListener('keydown',e=>{if(e.target!==button&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))pause()})
+ document.addEventListener('visibilitychange',sync)
+ new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.05;sync()},{threshold:[0,.05]}).observe(frame)
+ sync()
+}
+const finishes=Array.from(document.querySelectorAll('[name="finishOption"]'))
+rotateGallery(byId('finish'),byId('finish').querySelector('.stage'),()=>{
+ finishes[(finishes.findIndex(r=>r.checked)+1)%finishes.length].checked=true
+})
 </script>
 </body></html>

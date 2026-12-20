@@ -170,10 +170,10 @@ $('#clip').onclick=async e=>{
 ;(()=>{
  const field=document.querySelector('#offer')
  const won=n=>n.toLocaleString('ko-KR')+'원'
- // November demo figures from the Lume profit ledger. Match its gross-based coupon calculation.
- const gross=62843000,sales=58584400,profit=21734643
+ // November demo figures from the Lume profit ledger. Match its net merchandise coupon calculation.
+ const merch=64467500,sales=66294500,profit=27903041
  function update(){
-   const rate=Number(field.value),cost=Math.round(gross*rate/100),result=profit-cost
+   const rate=Number(field.value),cost=Math.round(merch*rate/100),result=profit-cost
    document.querySelector('#offer-val').value=rate+'%'
    field.setAttribute('aria-valuetext',rate+'%')
    document.querySelector('#lume-cost').textContent=won(cost)

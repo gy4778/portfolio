@@ -268,6 +268,9 @@ main{--bg:#F8F5EC;--ink:#191916;--accent:#D3311D;--spectral:linear-gradient(to r
 .retro .scene-gallery h2{font-size:6.4cqw}.retro .kit .outline b{font-size:6.35cqw}
 .badge-demo small{margin-top:3.6cqw}.picker button{min-width:30cqw}
 }
+
+button.rotate-toggle{display:block;margin:16px auto 0;padding:9px 16px;border:1px solid #24242448;border-radius:24px;letter-spacing:0;font-weight:500;font-family:inherit;font-size:13px;line-height:1.45;background:transparent;color:inherit;cursor:pointer}
+@media print{button.rotate-toggle{display:none}}
 </style></head>
 <body id="top"><main class="retro"><aside><a href="../../index.html#product">← 포트폴리오</a><span style="color:inherit;border:0;margin:0;padding:0">구세연 &nbsp; / &nbsp; <i style="font-style:normal">AI 활용 </i>상세페이지 시안</span><a class="jump-plan" href="../../index.html#production">제작 과정 ↓</a></aside>
 <section class="arc-cover" data-order="1" style="--paper:#F8F5EC;--type:#191916"><div class="row topType"><span>LEGO® Ideas</span><span>Nº 21345</span></div><h1 aria-label="레고® 아이디어 21345 폴라로이드 원스텝 SX-70 카메라">Polaroid</h1><div class="camera"><svg aria-hidden="true" viewBox="0 0 860 400" class="spectrum"><path d="M709 -12 V65 A244 244 0 0 1 465 309 H-10" fill="none" stroke="#D3311D" stroke-width="31"/><path d="M679 -12 V65 A214 214 0 0 1 465 279 H-10" fill="none" stroke="#FF8325" stroke-width="31"/><path d="M649 -12 V65 A184 184 0 0 1 465 249 H-10" fill="none" stroke="#FFCC2E" stroke-width="31"/><path d="M619 -12 V65 A154 154 0 0 1 465 219 H-10" fill="none" stroke="#56A467" stroke-width="31"/><path d="M589 -12 V65 A124 124 0 0 1 465 189 H-10" fill="none" stroke="#338AD0" stroke-width="31"/></svg><button type="button" class="photo " data-slot="arc-cover.img1" aria-label="레고 폴라로이드 원스텝 SX-70 카메라 모형과 필름 팩, 그림 사진 3장 확대"><img fetchpriority="high" width="2060" height="1165" src="images/lego-21345-polaroid-camera.webp" alt="레고 폴라로이드 원스텝 SX-70 카메라 모형과 필름 팩, 그림 사진 3장"></button></div><div class="model"><strong>OneStep SX-70</strong><span>폴라로이드 원스텝 SX-70 카메라</span></div><dl class="facts"><div><dt>브릭 수</dt><dd>516</dd></div><div><dt>권장 연령</dt><dd>18+</dd></div><div><dt>그림 사진 수</dt><dd>3</dd></div></dl></section>
@@ -317,7 +320,7 @@ main{--bg:#F8F5EC;--ink:#191916;--accent:#D3311D;--spectral:linear-gradient(to r
 <div class="picker" role="group" aria-label="모형 이름 스티커 미리보기"><button type="button" aria-pressed="true">OneStep</button><button type="button" aria-pressed="false">1000</button></div>
 <small>버튼을 눌러 두 스티커를 비교해 보세요. · 모형 일러스트</small></div></section>
 
-<section class="scene-gallery" data-order="6" style="--paper:#F8F5EC;--type:#191916"><header><h2>어디에 놓아볼까요?</h2><span class="counter" aria-live="polite">01 / 03</span></header><div class="places"><figure><button type="button" class="photo " data-slot="scene-gallery.img1" aria-label="빛이 드는 창가에 놓인 카메라, 필름 팩과 그림 사진들 확대"><img loading="lazy" width="1977" height="1319" src="images/lego-21345-polaroid-window.webp" alt="빛이 드는 창가에 놓인 카메라, 필름 팩과 그림 사진들"></button><figcaption>햇살 드는 창가</figcaption></figure><figure><button type="button" class="photo " data-slot="scene-gallery.img2" aria-label="레코드와 오디오 기기 사이 선반에 전시한 카메라 확대"><img loading="lazy" width="2048" height="1366" src="images/lego-21345-polaroid-shelf.webp" alt="레코드와 오디오 기기 사이 선반에 전시한 카메라"></button><figcaption>레코드 옆 선반</figcaption></figure><figure><button type="button" class="photo " data-slot="scene-gallery.img3" aria-label="큰 창과 작업대가 있는 작업실에서 레고 카메라를 조립하는 모습 확대"><img loading="lazy" width="2048" height="1366" src="images/lego-21345-polaroid-studio.webp" alt="큰 창과 작업대가 있는 작업실에서 레고 카메라를 조립하는 모습"></button><figcaption>작업실 한쪽</figcaption></figure></div><div class="placesNav" role="group" aria-label="장소 선택"><button type="button" aria-pressed="true">햇살 드는 창가</button><button type="button" aria-pressed="false">레코드 옆 선반</button><button type="button" aria-pressed="false">작업실 한쪽</button></div></section>
+<section id="rooms" class="scene-gallery" data-order="6" style="--paper:#F8F5EC;--type:#191916"><header><h2>어디에 놓아볼까요?</h2><span class="counter" aria-live="off">01 / 03</span></header><div class="places"><figure><button type="button" class="photo " data-slot="scene-gallery.img1" aria-label="빛이 드는 창가에 놓인 카메라, 필름 팩과 그림 사진들 확대"><img loading="lazy" width="1977" height="1319" src="images/lego-21345-polaroid-window.webp" alt="빛이 드는 창가에 놓인 카메라, 필름 팩과 그림 사진들"></button><figcaption>햇살 드는 창가</figcaption></figure><figure><button type="button" class="photo " data-slot="scene-gallery.img2" aria-label="레코드와 오디오 기기 사이 선반에 전시한 카메라 확대"><img loading="lazy" width="2048" height="1366" src="images/lego-21345-polaroid-shelf.webp" alt="레코드와 오디오 기기 사이 선반에 전시한 카메라"></button><figcaption>레코드 옆 선반</figcaption></figure><figure><button type="button" class="photo " data-slot="scene-gallery.img3" aria-label="큰 창과 작업대가 있는 작업실에서 레고 카메라를 조립하는 모습 확대"><img loading="lazy" width="2048" height="1366" src="images/lego-21345-polaroid-studio.webp" alt="큰 창과 작업대가 있는 작업실에서 레고 카메라를 조립하는 모습"></button><figcaption>작업실 한쪽</figcaption></figure></div><div class="placesNav" role="group" aria-label="장소 선택"><button type="button" aria-pressed="true">햇살 드는 창가</button><button type="button" aria-pressed="false">레코드 옆 선반</button><button type="button" aria-pressed="false">작업실 한쪽</button></div></section>
 <section class="kit"><div class="eyebrow">IN THE BOX &nbsp; / &nbsp; 21345</div><h2>카메라와 필름 팩, 그림 사진 세 장</h2><button type="button" class="photo" aria-label="카메라 모형과 타임제로 필름 팩, 그림 사진 세 장, 교체용 이름 스티커 확대"><img loading="lazy" width="2060" height="1165" src="images/lego-21345-polaroid-camera.webp" alt="카메라 모형과 타임제로 필름 팩, 그림 사진 세 장, 교체용 이름 스티커"></button><div class="outline"><div><span>폭</span><b>9</b><span>cm</span></div><div><span>높이</span><b>9</b><span>cm</span></div><div><span>깊이</span><b>15</b><span>cm</span></div></div><p>조립을 마친 카메라 모형의 대략적인 크기입니다.</p></section><section class="box-facts" data-order="7" style="--paper:#F8F5EC;--type:#191916"><div class="package"><header><b class="meta">LEGO® IDEAS   /   21345</b><h2>세트 정보</h2></header><button type="button" class="photo " data-slot="box-facts.img1" aria-label="레고 아이디어 21345 폴라로이드 원스텝 제품 상자 앞면 확대"><img loading="lazy" width="2060" height="1654" src="images/lego-21345-polaroid-box.webp" alt="레고 아이디어 21345 폴라로이드 원스텝 제품 상자 앞면"></button></div><dl><div><dt>제품 번호</dt><dd>21345</dd></div><div><dt>권장 연령</dt><dd>만 18세 이상</dd></div><div><dt>부품 수</dt><dd>516개</dd></div><div><dt>출시</dt><dd>2024년 1월</dd></div><div><dt>구성품</dt><dd>카메라 모형, 타임제로 필름 팩, 그림 사진 3장, 스티커, 조립 설명서</dd></div></dl><div class="external"><a href="https://www.lego.com/ko-kr/product/polaroid-onestep-sx-70-camera-21345" target="_blank" rel="noopener">공식 제품 정보 <span aria-hidden="true">↗</span></a><a href="https://www.lego.com/en-us/service/building-instructions/21345" target="_blank" rel="noopener">조립 설명서 <span aria-hidden="true">↗</span></a></div></section>
 <footer><strong>구세연 · 상품 상세페이지 기획 및 디자인</strong><p>LEGO Group의 제품 사진과 정보를 활용한 비공식 포트폴리오입니다. 스티커 비교 그림은 모형을 참고해 제작했습니다.</p><div><a href="https://www.lego.com/en-us/aboutus/news/2023/december/lego-ideas-polaroid-onestep-sx-70-camera-" target="_blank" rel="noopener">사진 출처 · The LEGO Group <span aria-hidden="true">↗</span></a><a href="#top">맨 위로 ↑</a></div></footer></main>
 
@@ -335,6 +338,25 @@ for(const d of [zoom]){
  d.addEventListener('click',e=>{if(e.target===d)d.close()})
 }
 
+function rotateGallery(root,frame,advance){
+ const button=document.createElement('button')
+ button.type='button'
+ button.className='rotate-toggle'
+ root.append(button)
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, visible=false,timer
+ function sync(){
+  clearInterval(timer)
+  button.textContent=paused?'▶ 자동 재생':'Ⅱ 일시정지'
+  if(visible&&!paused&&!document.hidden)timer=setInterval(advance,1500)
+ }
+ function pause(){paused=true;sync()}
+ button.onclick=()=>{paused=!paused;sync()}
+ root.addEventListener('click',e=>{if(e.target.closest('.swatches,label,input,.placesNav,.photo'))pause()})
+ root.addEventListener('keydown',e=>{if(e.target!==button&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))pause()})
+ document.addEventListener('visibilitychange',sync)
+ new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.05;sync()},{threshold:[0,.05]}).observe(frame)
+ sync()
+}
 for(const wrap of all('.scene-gallery')){
  const f=Array.from(wrap.querySelectorAll('figure')),buttons=Array.from(wrap.querySelectorAll('.placesNav button'))
  function select(j){
@@ -354,6 +376,9 @@ for(const wrap of all('.scene-gallery')){
  })
  select(0)
  wrap.classList.add('ready')
+ rotateGallery(wrap,wrap.querySelector('.places'),()=>{
+  select((buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')+1)%f.length)
+ })
 }
 for(const button of all('.photo'))button.onclick=()=>{
  const img=button.querySelector('img').cloneNode()
