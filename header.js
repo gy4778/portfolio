@@ -128,3 +128,59 @@ $('#clip').onclick=async e=>{
 }
 
 })()
+;(()=>{
+ const demo=document.querySelector('.press-demo')
+ const view=demo.querySelector('.press-view'), play=demo.querySelector('.press-play')
+ const all=q=>[...demo.querySelectorAll(q)]
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+ const topics=all('[data-pick]'), controls=all('[data-phase-pick]')
+ const stories=all('.press-story')
+ let active=0,phase=0,visible=false,paused=reduce.matches,clock
+ function paint(){
+  const key=topics[active].dataset.pick
+  topics.forEach((b,i)=>b.setAttribute('aria-pressed',active===i))
+  stories.forEach((el,i)=>{el.hidden=i!==active})
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',phase===i))
+  demo.querySelector('.press-mobile-note').textContent=controls[phase].querySelector('span>span').textContent
+  view.dataset.subject=key
+  view.dataset.phase=phase
+  view.querySelector('.current-phase').textContent=(phase+1)+'  /  '+controls.length
+  play.classList.toggle('paused',paused)
+  play.setAttribute('aria-label',paused?'자동 재생 시작':'자동 재생 멈추기')
+  play.title=play.getAttribute('aria-label')
+  run()
+ }
+ function run(){
+  clearTimeout(clock)
+  if(visible&&!document.hidden&&!paused)clock=setTimeout(()=>{
+   phase++
+   if(phase===controls.length){phase=0;active=(active+1)%topics.length}
+   paint()
+  },3800)
+ }
+ topics.forEach((b,i)=>b.onclick=()=>{active=i;paint()})
+ controls.forEach((b,i)=>b.onclick=()=>{paused=true;phase=i;paint()})
+ play.onclick=()=>{paused=!paused;paint()}
+ document.addEventListener('visibilitychange',run)
+ reduce.addEventListener('change',()=>{paused=reduce.matches;paint()})
+ paint()
+ new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.48;run()},{threshold:[0,.48]}).observe(view)
+})()
+
+;(()=>{
+ const field=document.querySelector('#offer')
+ const won=n=>n.toLocaleString('ko-KR')+'원'
+ // November demo figures from the Lume profit ledger. Match its gross-based coupon calculation.
+ const gross=62843000,sales=58584400,profit=21734643
+ function update(){
+   const rate=Number(field.value),cost=Math.round(gross*rate/100),result=profit-cost
+   document.querySelector('#offer-val').value=rate+'%'
+   field.setAttribute('aria-valuetext',rate+'%')
+   document.querySelector('#lume-cost').textContent=won(cost)
+   document.querySelector('#lume-profit').textContent=won(result)
+   document.querySelector('#lume-margin').textContent=(result/(sales-cost)*100).toFixed(1)+'%'
+   field.closest('.calculator').classList.toggle('loss',result<0)
+ }
+ field.oninput=update
+ update()
+})()
