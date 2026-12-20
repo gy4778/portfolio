@@ -213,6 +213,15 @@ dialog div{display:flex;align-items:center;justify-content:space-between;font-si
 .sim-label{margin-top:24px;font-size:20px;color:#666579;line-height:1.6}
 @media(max-width:860px){.sim-label{font-size:14px}.demo{gap:12px;position:static}.flow section.active .stage{transform:scale(.93)}.flow section{margin:38px auto}.stage{height:305px}.search{max-width:86vw}.demo b{display:block}.demo #reset{margin-left:auto}.demo #notice{order:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#hold,#reset{white-space:nowrap;flex-shrink:0}
+#notice{flex:1}
+#hold:disabled,#reset:disabled{cursor:default;opacity:.65}
+.post #postMessage strong{display:block;color:#3c3288;font-size:23px;margin-bottom:8px}
+@media(max-width:860px){
+ .demo{justify-content:space-between;padding:15px;gap:10px 6px}
+ .demo #mode,.demo #notice{flex:0 0 100%}.demo #notice{order:0}
+ .demo button#reset,.demo button#hold{font-size:clamp(12px,3.25vw,15px);padding:10px 8px;flex:1 1 auto;margin:0}
+}
 </style>
 <div class="shell"><main>
 <header><div class="tag"><i></i>SOCIAL MEDIA AUTOMATION</div><div class="tools"><small style="color:#5944db">적용 사례</small>Google Sheets <span>×</span> Canva <span>×</span> Instagram</div></header>
@@ -244,7 +253,7 @@ dialog div{display:flex;align-items:center;justify-content:space-between;font-si
 <svg class="clock" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="32" fill="#5944db" stroke="white" stroke-width="4"/><circle cx="35" cy="35" r="18" fill="none" stroke="white" stroke-width="3"/><path d="M35 24V35L43 40" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
 <div class="copy"><h2><b>05</b>정기 발행</h2><p>설정한 주기에 맞춰 승인된 건만 <br>인스타그램에 발행합니다.</p></div></section>
 </div>
-<div class="demo"><b id="mode">자동 시연</b><span id="notice" aria-live="polite"></span><button id="reset">다시 보기</button></div>
+<div class="demo"><b id="mode">자동 시연</b><span id="notice" aria-live="polite"></span><button id="hold" type="button">승인 없을 때 보기</button><button id="reset" type="button">자동 시연 다시 보기</button></div>
 </main></div>
 <dialog><div>표지 디자인 3종<button id="close">닫기 ×</button></div><img alt="카드뉴스 표지"><div><button id="prev">← 이전</button><span id="page"></span><button id="next">다음 →</button></div></dialog><script>
 const $=s=>document.querySelector(s),labels=['Gemini 스킬','발표 자료 초안 검토','GIF 만들기'],pics=['cover0.webp','cover1.webp','cover2.webp']
@@ -275,7 +284,7 @@ function draw(){
 function stop(){
  clearTimeout(timer);playing=false
  $('#mode').textContent='직접 시연'
- $('#reset').textContent='자동 시연 다시 보기'
+ $('#reset').disabled=false;$('#hold').disabled=false
 }
 function pick(i){
  stop()
@@ -295,27 +304,38 @@ function approve(){
  state[i]='승인 완료';draw()
  $('.post').innerHTML='<div id="postMessage">발행 예약 완료</div>'
  say(3,'‘'+labels[i]+'’ 승인 완료. 예약된 발행 시점으로 이동합니다.')
- timer=setTimeout(()=>{publish(i);$('#mode').textContent=playing?'시연 완료':'직접 시연';playing=false;$('#reset').textContent='다시 보기'},1350)
+ timer=setTimeout(()=>{publish(i);$('#mode').textContent=playing?'시연 완료':'직접 시연';playing=false;$('#reset').disabled=false;$('#hold').disabled=false},1350)
 }
 function choose(i){
  if(state[selected]==='승인 완료')publish(selected)
  pick(i)
 }
-function reset(){
+function reset(event){
  clearTimeout(timer)
  selected=0;current=-1;playing=true;state=labels.map(()=>'검토 중')
  $('#mode').textContent='자동 시연'
- $('#reset').textContent='직접 해보기'
+ $('#reset').disabled=true;$('#hold').disabled=false
  draw()
  const messages=['AI 뉴스에서 카드뉴스 소재 세 건을 수집합니다.','주제별로 원고를 생성하고 검사합니다.','‘Gemini 스킬’ 원고를 카드뉴스 템플릿에 적용합니다.','담당자가 검토 후 첫 번째 카드의 발행을 승인하는 예시입니다.']
  function step(i){
    say(i,messages[i])
    timer=setTimeout(()=>i===3?approve():step(i+1),i===3?1450:1150)
  }
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){publish(0);stop();$('#mode').textContent='시연 완료';return}
+ if(!event && matchMedia('(prefers-reduced-motion: reduce)').matches){publish(0);stop();$('#mode').textContent='시연 완료';return}
  step(0)
 }
-$('#reset').onclick=()=>playing?choose(selected):reset()
+function hold(){
+ stop()
+ state=labels.map(()=>'검토 중')
+ current=-1
+ draw()
+ $('#mode').textContent='미승인 예시'
+ $('#hold').disabled=true
+ $('.post').innerHTML='<div id="postMessage"><strong>발행 보류</strong>승인된 게시물 0건</div>'
+ say(4,'승인된 카드가 없어 이번 회차를 건너뛰었습니다. 위에서 ‘승인’을 누르면 다음 회차에 발행됩니다.')
+}
+$('#hold').onclick=hold
+$('#reset').onclick=reset
 $('#approve').onclick=()=>{stop();approve()}
 $('.stack').onclick=()=>{turn(selected);$('dialog').showModal()}
 $('#prev').onclick=()=>turn(page-1)
