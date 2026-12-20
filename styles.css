@@ -957,7 +957,6 @@ body:has(dialog[open]){overflow:hidden}
 
 .folio i{display:none}
 @media screen and (max-width:640px){
- .hero .hero-download{height:46px;padding-inline:18px;font-size:14px}
  #product .folio i{display:inline;font-style:normal;white-space:pre;margin-right:3px}
  #product .folio span{margin-left:auto}
  #product .spread-title{display:contents}
@@ -1072,4 +1071,64 @@ a:hover .card-title svg{transform:translate(2px,-2px)}
  .art-process .plans{grid-template-columns:1fr;gap:12px;margin:22px 0 10px}
  .plans>div{padding:18px}
  .art-process details.transfer{margin-bottom:29px;padding-bottom:9px}
+}
+
+/* 첫 화면 다운로드와 콘텐츠 단위별 간격 */
+.hero .hero-download{
+  background:#262628;color:#fff;border:1px solid #262628;
+  height:54px;padding-inline:24px 21px;gap:11px;
+  font-size:16px;font-weight:620;letter-spacing:-.025em;
+}
+.hero-download small{font-size:11px;letter-spacing:.035em;font-weight:650;color:#fff;border:1px solid #88888c;border-radius:4px;line-height:1.45;padding:1px 5px}
+.hero .hero-download:hover{background:#434348}
+.hero .hero-download:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.hero .hero-download:active{background:#101011}
+.hero-download svg{flex-shrink:0}
+@media(prefers-reduced-motion:no-preference){
+ .hero-download svg{transition:transform .2s ease}
+ .hero-download:hover svg{transform:translateY(2px)}
+}
+@media(max-width:640px){
+ .hero .hero-download{height:50px;font-size:15px;padding-inline:20px 17px;gap:9px}
+}
+main{
+ --section-gap:clamp(96px,10.5vw,174px);
+ --group-gap:clamp(68px,7.3vw,118px);
+ --heading-gap:clamp(36px,4.1vw,64px);
+}
+main .block{padding-bottom:var(--section-gap)}
+main .block>.kicker{margin-bottom:clamp(46px,5vw,80px)}
+#about .practice{margin-top:clamp(56px,6vw,90px)}
+#ai .case.project{padding-block:var(--group-gap)}
+#ai .case.project:last-child{padding-bottom:0}
+#ai .project>.copy{margin-bottom:clamp(40px,5.6cqw,86px)}
+#product .otherwork{margin-top:clamp(60px,7.5cqw,116px);padding-top:clamp(44px,5.2cqw,80px)}
+#product .otherwork h4{margin-bottom:clamp(32px,3.9cqw,60px)}
+#product .card-title{margin-block:clamp(16px,2.1cqw,32px) clamp(10px,1cqw,16px)}
+#product .secondary-cards .card-title{margin-top:clamp(14px,1.75cqw,28px)}
+#product .proofline{margin-top:clamp(32px,4.6cqw,68px)}
+#production{margin-top:clamp(48px,6cqw,95px);padding-block:clamp(40px,5.7cqw,86px)}
+#production .plans{margin-top:clamp(32px,4.3cqw,66px)}
+#production .transfer{padding-bottom:clamp(18px,2cqw,32px);margin-bottom:clamp(42px,5.5cqw,84px)}
+#production .iterations{margin-top:clamp(28px,4.8cqw,76px)}
+#production .roles{margin-top:clamp(30px,4.5cqw,70px);padding-top:clamp(28px,4cqw,60px);padding-bottom:0}
+#campaign .production-steps{margin-top:clamp(44px,5.6cqw,84px)}
+#social .training{margin-top:clamp(40px,4.6cqw,76px)}
+#social .series-intro{margin-bottom:var(--heading-gap)}
+#commerce .htr-visuals{margin-top:var(--group-gap)}
+#commerce #java-ops{margin-top:var(--section-gap)}
+.ts-head{margin-top:clamp(52px,5.6vw,88px)}
+.ts-numbers{margin-top:clamp(48px,5.6vw,86px)}
+#java-ops .ts-work{margin-top:var(--heading-gap);padding-top:var(--heading-gap)}
+#commerce .ops dl>div:not(:first-child){padding-block:27px}
+#work .showcase{padding-bottom:var(--group-gap)}
+#work .series+.series{margin-top:clamp(60px,6.5vw,106px)}
+#work .series h4{margin-bottom:clamp(28px,2.65vw,42px)}
+@media(max-width:780px){
+ #about .practice{gap:32px}
+ #commerce .ops dl>div:not(:first-child){padding-block:22px}
+ #commerce .htr-visuals{row-gap:62px}
+ #product .card-title,#product .secondary-cards .card-title{margin-block:14px 8px}
+ #product .case-grid p{margin-top:0}
+ #production .plans{row-gap:18px}
 }
