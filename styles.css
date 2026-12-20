@@ -1132,3 +1132,10 @@ main .block>.kicker{margin-bottom:clamp(46px,5vw,80px)}
  #product .case-grid p{margin-top:0}
  #production .plans{row-gap:18px}
 }
+
+#commerce #java-ops{margin-top:0}
+#commerce #htr-golf{margin-top:var(--section-gap);border-top:1px solid var(--rule);padding-top:var(--heading-gap)}
+#about .career-jump{margin-top:clamp(32px,3.5vw,54px);font-size:clamp(16px,1.24vw,19px);padding-bottom:5px}
+#java-ops .sales-context{border-top:1px solid var(--rule);padding-top:20px;margin-top:32px;line-height:1.8}
+#about .bio-lead{word-break:keep-all;text-wrap:balance;font-size:clamp(19px,2.28vw,34px)}
+@media(max-width:760px){#about .bio-lead{font-size:clamp(18px,5.6vw,29px)}}
