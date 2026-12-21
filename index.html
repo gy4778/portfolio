@@ -75,7 +75,7 @@
 <section id="production" class="art-process" aria-labelledby="process-heading">
 <div class="process-top generator-head">
 <div><p class="label">01 &nbsp; / &nbsp; 반복 제작 도구</p><h4 id="process-heading">직접 만든 상세페이지<br>레이아웃 생성기</h4></div>
-<p>브랜드별 제작 기준을 표준화해 반복 작업을 줄이고 상품별 기획에 집중합니다. 직접 기획하고 AI와 함께 만든 ‘레이아웃 조합실’에 브랜드 가이드와 기존 상세페이지를 참고해 상품군별 정보 순서와 디자인 규칙을 저장합니다. 새 상품의 정보와 사진으로 초안을 만든 뒤 이미지와 문구를 다듬고 사양을 확인합니다.</p></div>
+<p>브랜드별 디자인 규칙과 상품군별 정보 구조를 표준화해 상세페이지 초안 제작을 자동화합니다. 직접 기획하고 AI와 함께 만든 ‘레이아웃 조합실’에 브랜드 가이드와 기존 상세페이지를 참고해 상품군별 정보 순서와 디자인 규칙을 저장합니다. 새 상품의 정보와 사진으로 초안을 만든 뒤 이미지와 문구를 다듬고 사양을 확인합니다.</p></div>
 <div class="plans">
 <div><div class="plan-title"><h5>LEGO Polaroid</h5><span>초기 설계 · 7개 구간</span></div>
 <p>셔터를 누르면 무슨 일이 일어날까?</p>
@@ -115,7 +115,7 @@
 </article>
 <article class="case project" id="social">
 <div class="copy"><div><p class="label">C &nbsp; / &nbsp; Social media</p><h3>SNS 콘텐츠 제작·발행 자동화</h3></div>
-<p>AI를 활용한 소재 수집부터 예약 발행까지 자동화하고, 발행 전에는 내용과 디자인을 직접 검토하도록 설계했습니다. 승인된 콘텐츠가 없으면 해당 회차는 자동으로 건너뜁니다.</p></div>
+<p>AI 기반 소재 수집부터 콘텐츠 제작, 검토·승인, 예약 발행까지 자동화 프로세스를 설계했습니다. 승인된 콘텐츠만 발행되도록 구성해 게시 전 검수 절차를 유지했습니다.</p></div>
 <div class="press-demo" aria-label="SNS 콘텐츠 제작과 발행 과정 예시" role="group">
  <div class="press-view" data-subject="beauty" data-phase="0">
  <div class="press-tools"><div role="group" aria-label="디자인 예시 선택"><button type="button" data-pick="beauty" aria-pressed="true">뷰티</button><button type="button" data-pick="fashion" aria-pressed="false">패션</button><button type="button" data-pick="food" aria-pressed="false">식품</button></div>
@@ -194,7 +194,7 @@
  <p class="press-mobile-note">선정한 주제와 장별 원고를 Google Sheets 한 행에 정리합니다.</p>
  </div></div>
 <div class="training" id="cards-news"><p>뷰티·패션·식품은 디자인 적용 예시입니다. 자동화 실습에는 AI 뉴스 콘텐츠를 사용했습니다.</p>
-<a href="projects/social.html" target="_blank" rel="noopener">AI 뉴토픽 자동화 시연 보기 <span aria-hidden="true">↗</span></a></div>
+<a href="projects/social.html" target="_blank" rel="noopener">AI 뉴토픽 자동화 모의 시연 보기 <span aria-hidden="true">↗</span></a></div>
 <section class="card-series" id="content-styles" aria-labelledby="card-title"><div class="series-intro"><h4 id="card-title" lang="en">Content <em>Styles.</em></h4><p>표지를 누르면 카드뉴스 4장을 이어서 볼 수 있습니다.</p></div>
 <div class="more-grid">
 <button type="button" id="cards-beauty" aria-label="수분 세럼 4장 크게 보기"><img src="projects/collection/beauty1.webp" alt="수분 세럼 표지" width="1080" height="1350" loading="lazy"><strong>Dew Serum<span aria-hidden="true">＋</span></strong><span>뷰티 · 신제품 소개 &nbsp;·&nbsp; 4장</span><template><img src="projects/collection/beauty2.webp" alt="물처럼 맑은 젤 한 방울 · 얇게 펼친 투명한 젤의 질감과 작은 물방울"><img src="projects/collection/beauty3.webp" alt="손바닥에 한두 방울 · 스포이드 끝에 맺힌 투명한 세럼 한 방울"><img src="projects/collection/beauty4.webp" alt="손끝으로 가볍게 · 볼 위에 세럼을 손끝으로 펴 바르는 모습"></template></button>
@@ -209,7 +209,7 @@
 <div class="lume-show">
 <a class="media dash" href="projects/lume.html" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="1056" src="projects/dashboard.webp?v=2" alt="루메 운영 개요 · 전체 대시보드 열기"></a>
 <section class="calculator" aria-labelledby="lume-heading">
-<h4 id="lume-heading">할인율에 따른 기여이익</h4>
+<h4 id="lume-heading" style="text-wrap:balance;word-break:keep-all">추가 할인에 따른 광고비 차감 전 기여이익</h4>
 <p class="lume-context">가상 브랜드 Lume &nbsp;·&nbsp; 2026년 11월 예시 데이터</p>
 <label for="offer">추가 할인율 <output for="offer" id="offer-val">5%</output></label>
 <input type="range" id="offer" min="0" max="50" value="5" step="1" aria-label="추가 할인율(%)">
