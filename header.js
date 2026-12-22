@@ -156,7 +156,7 @@ $('#clip').onclick=async e=>{
    phase++
    if(phase===controls.length){phase=0;active=(active+1)%topics.length}
    paint()
-  },phase===0?1500:2500)
+  },phase===0?2000:2500)
  }
  topics.forEach((b,i)=>b.onclick=()=>{active=i;paint()})
  controls.forEach((b,i)=>b.onclick=()=>{phase=i;paint()})
