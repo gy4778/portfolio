@@ -130,12 +130,12 @@ $('#clip').onclick=async e=>{
 })()
 ;(()=>{
  const demo=document.querySelector('.press-demo')
+ if(!demo)return
  const view=demo.querySelector('.press-view'), play=demo.querySelector('.press-play')
  const all=q=>[...demo.querySelectorAll(q)]
- const reduce=matchMedia('(prefers-reduced-motion:reduce)')
  const topics=all('[data-pick]'), controls=all('[data-phase-pick]')
  const stories=all('.press-story')
- let active=0,phase=0,visible=false,paused=reduce.matches,clock
+ let active=0,phase=0,visible=false,paused=false,clock
  function paint(){
   const key=topics[active].dataset.pick
   topics.forEach((b,i)=>b.setAttribute('aria-pressed',active===i))
@@ -159,12 +159,11 @@ $('#clip').onclick=async e=>{
   },3800)
  }
  topics.forEach((b,i)=>b.onclick=()=>{active=i;paint()})
- controls.forEach((b,i)=>b.onclick=()=>{paused=true;phase=i;paint()})
+ controls.forEach((b,i)=>b.onclick=()=>{phase=i;paint()})
  play.onclick=()=>{paused=!paused;paint()}
  document.addEventListener('visibilitychange',run)
- reduce.addEventListener('change',()=>{paused=reduce.matches;paint()})
  paint()
- new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.48;run()},{threshold:[0,.48]}).observe(view)
+ new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.25;run()},{threshold:[0,.25]}).observe(view)
 })()
 
 ;(()=>{
